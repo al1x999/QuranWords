@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="100%" stop-color="#040810"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background rounded rect -->
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+  <rect width="504" height="504" x="4" y="4" rx="106" fill="none" stroke="rgba(16, 185, 129, 0.3)" stroke-width="6"/>
+
+  <!-- Quranic Book Silhouette -->
+  <g transform="translate(106, 110)">
+    <!-- Book Stand / Rehal -->
+    <path d="M 30,240 L 150,290 L 270,240 L 150,210 Z" fill="rgba(16, 185, 129, 0.25)" />
+    
+    <!-- Open Book Left Page -->
+    <path d="M 150,210 C 110,190 40,185 10,210 L 10,80 C 50,60 110,65 150,90 Z" 
+          fill="url(#emerald)" filter="url(#glow)"/>
+    
+    <!-- Open Book Right Page -->
+    <path d="M 150,210 C 190,190 260,185 290,210 L 290,80 C 250,60 190,65 150,90 Z" 
+          fill="url(#emerald)" filter="url(#glow)"/>
+
+    <!-- Central Spine Light Line -->
+    <line x1="150" y1="90" x2="150" y2="210" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Gold Calligraphic Crescent and Star above book -->
+    <path d="M 150,15 A 40,40 0 1,1 180,68 A 34,34 0 1,0 150,15 Z" fill="url(#gold)"/>
+    <!-- Star -->
+    <polygon points="178,35 181,42 188,43 183,48 185,55 178,51 172,55 174,48 169,43 176,42" fill="url(#gold)"/>
+    
+    <!-- Decorative Book Lines -->
+    <line x1="40" y1="120" x2="120" y2="120" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="40" y1="140" x2="120" y2="140" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="40" y1="160" x2="100" y2="160" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+
+    <line x1="180" y1="120" x2="260" y2="120" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="180" y1="140" x2="260" y2="140" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="200" y1="160" x2="260" y2="160" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
+

@@ -6,810 +6,951 @@
   <title>AL1 Quranic Vocubelry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css" />
 </head>
-<body class="bg-[#090d16] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-  <div id="app" class="min-h-screen flex flex-col">
-    <!-- Top Header (Scrolls naturally away) -->
-    <header class="glass-header px-6 py-4 border-b border-white/5 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-cyan-400 p-0.5 shadow-lg shadow-emerald-500/20 flex items-center justify-center">
-          <div class="w-full h-full bg-[#090d16] rounded-[10px] flex items-center justify-center">
-            <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              <path d="M12 6v6"/>
-              <circle cx="12" cy="15" r="1" fill="currentColor"/>
-            </svg>
-          </div>
+<body class="app-body">
+  <div id="app" class="app-shell">
+    <!-- Left Navigation Sidebar (Desktop Native Rail) -->
+    <aside class="app-sidebar">
+      <!-- Brand Identity -->
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M12 7v5"/>
+            <circle cx="12" cy="15" r="0.75" fill="currentColor"/>
+          </svg>
         </div>
-        <div>
-          <h1 class="text-lg font-bold tracking-tight text-white font-sans">AL1 Quranic Vocubelry</h1>
+        <div class="min-w-0">
+          <h1 class="brand-title">AL1 Quranic</h1>
+          <p class="brand-subtitle">Vocabulary Studio</p>
         </div>
       </div>
 
-      <!-- Live Streak & Persistence Indicators -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs">
-          <span class="text-amber-400">🔥</span>
-          <span class="text-slate-300 font-bengali">স্ট্রিক:</span>
-          <span id="header-streak-count" class="font-bold text-amber-400 font-sans">1 দিন</span>
-        </div>
-
-        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs">
-          <span class="text-emerald-400">🎯</span>
-          <span class="text-slate-300 font-bengali">আজকের অগ্রগতি:</span>
-          <span id="header-today-stat" class="font-bold text-emerald-400 font-sans">0 / 10</span>
-        </div>
-
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-300" title="অটোমেটিক পাওয়ার-আউট-সেফ পারসিস্টেন্স অ্যাক্টিভ">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="header-storage-label" class="font-mono text-[11px] truncate max-w-[150px] lg:max-w-xs">C:\AL1_Quranic_Vocubelry_Data</span>
-        </div>
-
-        <button id="btn-header-open-folder" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all text-xs flex items-center gap-1" title="ডাটা ফোল্ডার খুলুন">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+      <!-- Primary Workspace Navigation -->
+      <div class="sidebar-section-label">ওয়ার্কস্পেস</div>
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <button class="nav-tab active" data-tab="dashboard">
+          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="9" x="3" y="3" rx="1"/>
+            <rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/>
+            <rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          <span class="font-bengali nav-label">ড্যাশবোর্ড</span>
         </button>
 
-        <button id="btn-header-sync" class="px-3 py-1.5 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 border border-emerald-400/40 text-white font-medium text-xs flex items-center gap-1.5 transition-all shadow-md shadow-emerald-900/30">
-          <svg id="sync-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <button class="nav-tab" data-tab="explorer">
+          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span class="font-bengali nav-label">শব্দকোষ</span>
+          <span id="nav-words-badge" class="nav-badge tabular-nums">১৫৪৪</span>
+        </button>
+
+        <button class="nav-tab" data-tab="quiz">
+          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span class="font-bengali nav-label">ইন্টারেক্টিভ কুইজ (MCQ)</span>
+        </button>
+
+        <button class="nav-tab" data-tab="flashcards">
+          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="16" height="14" x="2" y="6" rx="2"/>
+            <path d="M22 14V4a2 2 0 0 0-2-2H8"/>
+          </svg>
+          <span class="font-bengali nav-label">৩ডি ফ্ল্যাশকার্ড</span>
+        </button>
+
+        <button class="nav-tab" data-tab="settings">
+          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="font-bengali nav-label">সেটিংস</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Sync & Persistence Controls -->
+      <div class="sidebar-footer">
+        <div class="storage-pill" title="অটোমেটিক পাওয়ার-আউট-সেফ পারসিস্টেন্স অ্যাক্টিভ">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="status-dot"></span>
+              <span class="text-[11px] font-medium text-[#9CA3AF] font-bengali">লোকাল ডাটাবেস</span>
+            </div>
+            <button id="btn-header-open-folder" class="icon-btn-xs" title="ডাটা ফোল্ডার খুলুন">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+              </svg>
+            </button>
+          </div>
+          <div id="header-storage-label" class="font-mono text-[11px] text-[#D1D5DB] truncate mt-1">C:\AL1_Quranic_Vocubelry_Data</div>
+        </div>
+
+        <button id="btn-header-sync" class="btn-primary w-full justify-center">
+          <svg id="sync-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
           <span class="font-bengali">সিঙ্ক (qarabic.net)</span>
         </button>
       </div>
-    </header>
+    </aside>
 
-    <!-- Navigation Tabs Bar (Sticky Top With Controls) -->
-    <nav class="sticky top-0 z-50 bg-[#090d16]/95 backdrop-blur-md border-b border-white/10 px-6 py-2.5 flex items-center justify-between gap-3 shadow-lg shadow-black/40">
-      <div class="flex items-center gap-2 overflow-x-auto scrollbar-none">
-        <button class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all" data-tab="dashboard">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-          <span class="font-bengali">ড্যাশবোর্ড</span>
-        </button>
+    <!-- Main Application Column -->
+    <div class="app-main-wrap">
+      <!-- Top Command Header -->
+      <header class="app-topbar">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="topbar-badge">
+            <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span class="font-sans font-semibold text-xs text-[#F3F4F6] truncate">AL1 Quranic Vocubelry</span>
+          </div>
+          <span class="hidden sm:inline-block text-xs text-[#6B7280] font-bengali truncate">কুরআনিক আরবি শব্দভাণ্ডার স্টুডিও</span>
+        </div>
 
-        <button class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all" data-tab="explorer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          <span class="font-bengali">শব্দকোষ</span>
-          <span id="nav-words-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-xs font-mono text-emerald-300 border border-emerald-500/30">১৫৪৪</span>
-        </button>
+        <!-- Live Telemetry & Sound Control -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="metric-pill">
+            <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+            </svg>
+            <span class="text-[#9CA3AF] font-bengali hidden md:inline">স্ট্রিক:</span>
+            <span id="header-streak-count" class="font-semibold text-[#F3F4F6] tabular-nums">1 দিন</span>
+          </div>
 
-        <button class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all" data-tab="quiz">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span class="font-bengali">ইন্টারেক্টিভ কুইজ (MCQ)</span>
-        </button>
+          <div class="metric-pill">
+            <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+            <span class="text-[#9CA3AF] font-bengali hidden md:inline">আজকের অগ্রগতি:</span>
+            <span id="header-today-stat" class="font-semibold text-[#818CF8] tabular-nums">0 / 10</span>
+          </div>
 
-        <button class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all" data-tab="flashcards">
-          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-          <span class="font-bengali">৩ডি ফ্ল্যাশকার্ড</span>
-        </button>
+          <button id="btn-toggle-sound" class="btn-ghost" title="সাউন্ড ইফেক্ট অন/অফ">
+            <span id="sound-icon" class="text-xs leading-none">🔊</span>
+            <span id="sound-label" class="hidden sm:inline font-bengali">সাউন্ড অন</span>
+          </button>
+        </div>
+      </header>
 
-        <button class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all" data-tab="settings">
-          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span class="font-bengali">সেটিংস</span>
-        </button>
-      </div>
-
-      <!-- Sound Effects Toggle & Quick Controls -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-toggle-sound" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bengali text-slate-300 hover:text-white transition-all flex items-center gap-1.5" title="সাউন্ড ইফেক্ট অন/অফ">
-          <span id="sound-icon">🔊</span>
-          <span id="sound-label" class="hidden sm:inline">সাউন্ড অন</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Main Content Views Container -->
-    <main class="flex-1 p-6 max-w-7xl w-full mx-auto">
-      <!-- 1. DASHBOARD VIEW -->
-      <section id="view-dashboard" class="tab-view active space-y-6">
-        <!-- Daily Goal & Progress Banner -->
-        <div class="glass-card p-6 rounded-2xl relative overflow-hidden">
-          <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-            <div class="space-y-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-semibold text-xs border border-emerald-500/30 font-bengali">আজকের লক্ষ্যমাত্রা</span>
-                <span id="dashboard-date" class="text-xs text-slate-400 font-sans"></span>
+      <!-- Workspace Content Container -->
+      <main class="app-workspace">
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="tab-view active space-y-6">
+          <!-- Hero Daily Goal & Progress Bento Card -->
+          <div class="surface-card hero-card p-6 space-y-6">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div class="space-y-2.5 max-w-2xl">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="badge-accent font-bengali">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                    </svg>
+                    <span>আজকের লক্ষ্যমাত্রা</span>
+                  </span>
+                  <span id="dashboard-date" class="text-xs text-[#9CA3AF] font-sans"></span>
+                </div>
+                <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight text-[#F3F4F6] font-bengali leading-snug">
+                  কুরআনের ভাষা বোঝা হোক সহজ ও আনন্দময়
+                </h2>
+                <p class="text-sm text-[#9CA3AF] font-bengali leading-relaxed">
+                  প্রতিদিন অল্প কয়েকটি শব্দ আত্মস্থ করে সম্পূর্ণ কুরআনের শতকরা ৭০% এরও বেশি শব্দভাণ্ডার আয়ত্ত করুন।
+                </p>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white font-bengali">কুরআনের ভাষা বোঝা হোক সহজ ও আনন্দময়</h2>
-              <p class="text-sm text-slate-300 max-w-2xl font-bengali">প্রতিদিন অল্প কয়েকটি শব্দ আত্মস্থ করে সম্পূর্ণ কুরআনের শতকরা ৭০% এরও বেশি শব্দভাণ্ডার আয়ত্ত করুন।</p>
-            </div>
 
-            <!-- Goal selector pills -->
-            <div class="glass-card p-3 rounded-xl border border-white/10 space-y-2 w-full lg:w-auto">
-              <div class="text-xs text-slate-400 font-bengali flex items-center justify-between">
-                <span>দৈনিক টার্গেট সেট করুন:</span>
-                <span id="active-goal-label" class="text-emerald-400 font-bold font-sans">10 শব্দ/দিন</span>
-              </div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button class="goal-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300" data-goal="5">৫</button>
-                <button class="goal-btn active px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-white border border-emerald-400" data-goal="10">১০</button>
-                <button class="goal-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300" data-goal="15">১৫</button>
-                <button class="goal-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300" data-goal="20">২০</button>
-                <div class="flex items-center gap-1 ml-1">
-                  <input type="number" id="custom-goal-input" min="1" max="100" placeholder="কাস্টম" class="w-16 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white text-center focus:outline-none focus:border-emerald-500 font-sans" />
-                  <button id="btn-set-custom-goal" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-[11px] font-bengali text-white">সেট</button>
+              <!-- Goal Selector Panel -->
+              <div class="surface-inset p-4 rounded-xl space-y-3 w-full lg:w-auto shrink-0">
+                <div class="text-xs text-[#9CA3AF] font-bengali flex items-center justify-between gap-4">
+                  <span>দৈনিক টার্গেট সেট করুন:</span>
+                  <span id="active-goal-label" class="text-[#818CF8] font-semibold font-sans tabular-nums">10 শব্দ/দিন</span>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button class="goal-btn" data-goal="5">৫</button>
+                  <button class="goal-btn active" data-goal="10">১০</button>
+                  <button class="goal-btn" data-goal="15">১৫</button>
+                  <button class="goal-btn" data-goal="20">২০</button>
+                  <div class="flex items-center gap-1.5 ml-1">
+                    <input type="number" id="custom-goal-input" min="1" max="100" placeholder="কাস্টম" class="input-compact w-20 text-center tabular-nums" />
+                    <button id="btn-set-custom-goal" class="btn-primary-xs font-bengali">সেট</button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Progress Bar -->
-          <div class="mt-6 pt-6 border-t border-white/10">
-            <div class="flex justify-between items-center text-xs font-bengali mb-2">
-              <span class="text-slate-300">আজকের অর্জিত অগ্রগতি: <strong id="progress-text" class="text-emerald-400 font-sans text-sm">0 / 10</strong> শব্দ</span>
-              <span id="progress-percent" class="font-bold text-emerald-400 font-sans">0%</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-slate-900/80 border border-white/10 overflow-hidden p-0.5">
-              <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 transition-all duration-500 shadow-sm shadow-emerald-400" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dashboard Stats Grid (5 Cards) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <!-- Card 1: Today Learned -->
-          <div class="glass-card p-5 rounded-xl border border-white/10 relative overflow-hidden group hover:border-emerald-500/40 transition-all">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-bengali">আজকের শেখা</span>
-              <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">📖</span>
-            </div>
-            <div class="mt-3">
-              <div id="stat-today-learned" class="text-2xl font-extrabold text-white font-sans">0</div>
-              <p class="text-xs text-emerald-400 font-bengali mt-1">টার্গেটের মধ্যে</p>
-            </div>
-          </div>
-
-          <!-- Card 2: Total Memorized -->
-          <div class="glass-card p-5 rounded-xl border border-white/10 relative overflow-hidden group hover:border-cyan-500/40 transition-all">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-bengali">মোট মুখস্থ শব্দ</span>
-              <span class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">✨</span>
-            </div>
-            <div class="mt-3">
-              <div id="stat-total-memorized" class="text-2xl font-extrabold text-white font-sans">0 / 1544</div>
-              <p id="stat-memorized-pct" class="text-xs text-cyan-400 font-bengali mt-1">০% সম্পন্ন</p>
-            </div>
-          </div>
-
-          <!-- Card 3: Remaining Words -->
-          <div class="glass-card p-5 rounded-xl border border-white/10 relative overflow-hidden group hover:border-amber-500/40 transition-all">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-bengali">বাকি শব্দ</span>
-              <span class="p-2 rounded-lg bg-amber-500/10 text-amber-400">⏳</span>
-            </div>
-            <div class="mt-3">
-              <div id="stat-remaining-words" class="text-2xl font-extrabold text-white font-sans">1544</div>
-              <p class="text-xs text-amber-400 font-bengali mt-1">শিখতে বাকি আছে</p>
-            </div>
-          </div>
-
-          <!-- Card 4: Daily Streak -->
-          <div class="glass-card p-5 rounded-xl border border-white/10 relative overflow-hidden group hover:border-orange-500/40 transition-all">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-bengali">ধারাবাহিকতা (Streak)</span>
-              <span class="p-2 rounded-lg bg-orange-500/10 text-orange-400">🔥</span>
-            </div>
-            <div class="mt-3">
-              <div id="stat-daily-streak" class="text-2xl font-extrabold text-white font-sans">1 দিন</div>
-              <p class="text-xs text-orange-400 font-bengali mt-1">প্রতিদিনের চর্চা অব্যাহত রাখুন</p>
-            </div>
-          </div>
-
-          <!-- Card 5: Estimated Completion Date -->
-          <div class="glass-card p-5 rounded-xl border border-white/10 relative overflow-hidden group hover:border-indigo-500/40 transition-all">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-bengali">সমাপ্তির সম্ভাব্য তারিখ</span>
-              <span class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">📅</span>
-            </div>
-            <div class="mt-3">
-              <div id="stat-estimated-date" class="text-base font-bold text-white font-sans truncate">হিসাব হচ্ছে...</div>
-              <p id="stat-estimated-days" class="text-xs text-indigo-400 font-bengali mt-1">বর্তমান গতি অনুসারে</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 📅 তারিখ অনুযায়ী রিভিশন ও দৈনিক অগ্রগতি (Date-wise Revision & Daily Log) -->
-        <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-5">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-sm">📅</span>
-                <h3 class="text-lg font-bold text-white font-bengali">তারিখ অনুযায়ী রিভিশন ও দৈনিক অগ্রগতি</h3>
-                <span id="history-total-days-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold">১ দিন</span>
+            <!-- Progress Track -->
+            <div class="pt-5 border-t border-white/[0.08]">
+              <div class="flex justify-between items-center text-xs font-bengali mb-2.5">
+                <span class="text-[#9CA3AF]">আজকের অর্জিত অগ্রগতি: <strong id="progress-text" class="text-[#F3F4F6] font-sans text-sm tabular-nums ml-1">0 / 10</strong> শব্দ</span>
+                <span id="progress-percent" class="font-semibold text-[#818CF8] font-sans tabular-nums">0%</span>
               </div>
-              <p class="text-xs text-slate-300 font-bengali">প্রতিদিন কোন তারিখে কয়টি শব্দ শিখেছেন তা স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে। এক ক্লিকেই সেই নির্দিষ্ট দিনের শব্দগুলো রিভিশন বা পরীক্ষা দিন।</p>
-            </div>
-
-            <!-- Quick Date Filter Dropdown -->
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="text-xs text-slate-400 font-bengali">তারিখ নির্বাচন:</span>
-              <select id="dashboard-history-date-select" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-xs text-emerald-300 font-bengali focus:outline-none focus:border-emerald-500">
-                <option value="all">সব দিনের তালিকা</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Daily Cards List Container -->
-          <div id="dashboard-daily-history-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Dynamically populated via JS -->
-          </div>
-        </div>
-
-        <!-- Quick Action Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Action 1: Quiz -->
-          <div class="glass-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between hover:border-emerald-500/50 transition-all">
-            <div>
-              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div class="progress-track">
+                <div id="progress-bar-fill" class="progress-fill" style="width: 0%"></div>
               </div>
-              <h3 class="text-lg font-bold text-white font-bengali">ইন্টারেক্টিভ MCQ কুইজ</h3>
-              <p class="text-xs text-slate-300 font-bengali mt-1">শুধু মুখস্থ করা বা আজকের শেখা শব্দগুলো থেকে ট্রু র্যান্ডমাইজেশনে নিজেকে যাচাই করুন।</p>
             </div>
-            <button class="btn-quick-nav mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs font-bengali transition-all shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2" data-nav="quiz">
-              <span>কুইজ শুরু করুন</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
           </div>
 
-          <!-- Action 2: 3D Flashcards -->
-          <div class="glass-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between hover:border-cyan-500/50 transition-all">
-            <div>
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <!-- 5-Card KPI Bento Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Card 1: Today Learned -->
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">আজকের শেখা</span>
+                <span class="kpi-icon kpi-indigo">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </span>
               </div>
-              <h3 class="text-lg font-bold text-white font-bengali">৩ডি ফ্ল্যাশকার্ড প্র্যাকটিস</h3>
-              <p class="text-xs text-slate-300 font-bengali mt-1">অ্যাক্টিভ রিকল মেথডে আরবি শব্দ দেখে অর্থ মনে করার অনুশীলন করুন।</p>
-            </div>
-            <button class="btn-quick-nav mt-5 w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs font-bengali transition-all shadow-lg shadow-cyan-950/40 flex items-center justify-center gap-2" data-nav="flashcards">
-              <span>ফ্ল্যাশকার্ডে অনুশীলন</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-          </div>
-
-          <!-- Action 3: Explore Words -->
-          <div class="glass-card p-6 rounded-2xl border border-white/10 flex flex-col justify-between hover:border-amber-500/50 transition-all">
-            <div>
-              <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <div class="mt-3">
+                <div id="stat-today-learned" class="text-xl font-bold text-[#F3F4F6] font-sans tabular-nums">0</div>
+                <p class="text-[11px] text-[#818CF8] font-bengali mt-1">টার্গেটের মধ্যে</p>
               </div>
-              <h3 class="text-lg font-bold text-white font-bengali">কুরআনিক শব্দকোষ</h3>
-              <p class="text-xs text-slate-300 font-bengali mt-1">সব শব্দব্রাউজ করুন, ক্যাটাগরি ভিত্তিক ফিল্টার করুন এবং এক ক্লিকে স্ট্যাটাস পরিবর্তন করুন।</p>
             </div>
-            <button class="btn-quick-nav mt-5 w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs font-bengali transition-all shadow-lg shadow-amber-950/40 flex items-center justify-center gap-2" data-nav="explorer">
-              <span>সব শব্দ দেখুন</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
+
+            <!-- Card 2: Total Memorized -->
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">মোট মুখস্থ শব্দ</span>
+                <span class="kpi-icon kpi-emerald">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="m9 11 3 3L22 4"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3">
+                <div id="stat-total-memorized" class="text-xl font-bold text-[#F3F4F6] font-sans tabular-nums">0 / 1544</div>
+                <p id="stat-memorized-pct" class="text-[11px] text-emerald-400 font-bengali mt-1 tabular-nums">০% সম্পন্ন</p>
+              </div>
+            </div>
+
+            <!-- Card 3: Remaining Words -->
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">বাকি শব্দ</span>
+                <span class="kpi-icon kpi-amber">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3">
+                <div id="stat-remaining-words" class="text-xl font-bold text-[#F3F4F6] font-sans tabular-nums">1544</div>
+                <p class="text-[11px] text-amber-400 font-bengali mt-1">শিখতে বাকি আছে</p>
+              </div>
+            </div>
+
+            <!-- Card 4: Daily Streak -->
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">ধারাবাহিকতা (Streak)</span>
+                <span class="kpi-icon kpi-orange">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3">
+                <div id="stat-daily-streak" class="text-xl font-bold text-[#F3F4F6] font-sans tabular-nums">1 দিন</div>
+                <p class="text-[11px] text-orange-400 font-bengali mt-1">প্রতিদিনের চর্চা অব্যাহত রাখুন</p>
+              </div>
+            </div>
+
+            <!-- Card 5: Estimated Completion Date -->
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">সমাপ্তির সম্ভাব্য তারিখ</span>
+                <span class="kpi-icon kpi-indigo">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                    <line x1="16" x2="16" y1="2" y2="6"/>
+                    <line x1="8" x2="8" y1="2" y2="6"/>
+                    <line x1="3" x2="21" y1="10" y2="10"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3">
+                <div id="stat-estimated-date" class="text-base font-bold text-[#F3F4F6] font-sans truncate">হিসাব হচ্ছে...</div>
+                <p id="stat-estimated-days" class="text-[11px] text-[#818CF8] font-bengali mt-1 tabular-nums">বর্তমান গতি অনুসারে</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 2. WORD EXPLORER VIEW -->
-      <section id="view-explorer" class="tab-view hidden space-y-5">
-        <!-- Controls & Filters Toolbar -->
-        <div class="glass-card p-5 rounded-2xl border border-white/10 space-y-4">
-          <!-- Top Row: Search & Status Filters -->
-          <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-            <!-- Search Bar -->
-            <div class="relative flex-1">
-              <svg class="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              <input type="text" id="explorer-search-input" placeholder="আরবি শব্দ, বাংলা অর্থ, উচ্চারণ বা শব্দমূল দিয়ে খুঁজুন..." class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition-all font-bengali" />
-              <button id="explorer-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">✕</button>
-            </div>
+          <!-- Date-wise Revision & Daily Log Panel -->
+          <div class="surface-card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="kpi-icon kpi-indigo">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                      <line x1="16" x2="16" y1="2" y2="6"/>
+                      <line x1="8" x2="8" y1="2" y2="6"/>
+                      <line x1="3" x2="21" y1="10" y2="10"/>
+                    </svg>
+                  </span>
+                  <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">তারিখ অনুযায়ী রিভিশন ও দৈনিক অগ্রগতি</h3>
+                  <span id="history-total-days-badge" class="badge-accent tabular-nums">১ দিন</span>
+                </div>
+                <p class="text-xs text-[#9CA3AF] font-bengali">প্রতিদিন কোন তারিখে কয়টি শব্দ শিখেছেন তা স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে। এক ক্লিকেই সেই নির্দিষ্ট দিনের শব্দগুলো রিভিশন বা পরীক্ষা দিন।</p>
+              </div>
 
-            <!-- Status Tabs -->
-            <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 overflow-x-auto scrollbar-none">
-              <button class="status-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-white font-bengali transition-all" data-status="all">সব শব্দ (<span id="count-all">0</span>)</button>
-              <button class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white font-bengali transition-all" data-status="remaining">বাকি আছে (<span id="count-remaining">0</span>)</button>
-              <button class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white font-bengali transition-all" data-status="memorized">মুখস্থ হয়েছে (<span id="count-memorized">0</span>)</button>
-              <button class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white font-bengali transition-all" data-status="review">রিভিশন দরকার (<span id="count-review">0</span>)</button>
-            </div>
-          </div>
-
-          <!-- Bottom Row: Thematic Categories & Word Type Filters -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5">
-            <!-- Thematic Chips -->
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs text-slate-400 font-bengali mr-1">থিম:</span>
-              <button class="theme-chip active px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bengali transition-all" data-theme="all">সব ক্যাটাগরি</button>
-              <button class="theme-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 hover:text-white border border-white/10 font-bengali transition-all" data-theme="দৈনন্দিন কাজ">দৈনন্দিন কাজ</button>
-              <button class="theme-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 hover:text-white border border-white/10 font-bengali transition-all" data-theme="বিশ্বাস ও ইবাদত">বিশ্বাস ও ইবাদত</button>
-              <button class="theme-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 hover:text-white border border-white/10 font-bengali transition-all" data-theme="সৃষ্টি ও প্রকৃতি">সৃষ্টি ও প্রকৃতি</button>
-              <button class="theme-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 hover:text-white border border-white/10 font-bengali transition-all" data-theme="মানুষ ও সম্পর্ক">মানুষ ও সম্পর্ক</button>
-              <button class="theme-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 hover:text-white border border-white/10 font-bengali transition-all" data-theme="অব্যয় ও সর্বনাম">অব্যয় ও সর্বনাম</button>
-              <button class="theme-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 hover:text-white border border-white/10 font-bengali transition-all" data-theme="অন্যান্য">অন্যান্য</button>
-            </div>
-
-            <!-- Type Filter Chips & Date Filter -->
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs text-slate-400 font-bengali mr-1">প্রকার:</span>
-              <button class="type-chip active px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 text-white font-bengali" data-type="all">সব (১৫৪৪)</button>
-              <button class="type-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-400 hover:text-white font-bengali" data-type="non-verb">অক্রিয়াপদ (১০০৬)</button>
-              <button class="type-chip px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-400 hover:text-white font-bengali" data-type="verb">ক্রিয়াপদ (৫০১)</button>
-
-              <!-- Date-wise Filter Dropdown -->
-              <div class="flex items-center gap-1.5 ml-auto bg-white/5 px-2.5 py-1 rounded-xl border border-white/10">
-                <span class="text-xs text-slate-300 font-bengali flex items-center gap-1">📅 <span>তারিখ:</span></span>
-                <select id="explorer-date-filter" class="bg-transparent text-xs text-emerald-400 font-bengali focus:outline-none cursor-pointer">
-                  <option value="all" class="bg-slate-900 text-white">সব তারিখ</option>
+              <!-- Quick Date Filter Dropdown -->
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs text-[#9CA3AF] font-bengali">তারিখ নির্বাচন:</span>
+                <select id="dashboard-history-date-select" class="select-control font-bengali">
+                  <option value="all">সব দিনের তালিকা</option>
                 </select>
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- Date-Active Filter Alert Banner (shown when a specific date is selected) -->
-        <div id="explorer-date-active-banner" class="hidden glass-card p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/30 flex items-center justify-between text-xs font-bengali text-emerald-300">
-          <div class="flex items-center gap-2">
-            <span>📅</span>
-            <span><strong id="explorer-date-active-text">আজকের</strong> শেখা শব্দগুলো প্রদর্শিত হচ্ছে</span>
-          </div>
-          <button id="explorer-clear-date-filter" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-all">
-            ফিল্টার মুছুন ✕
-          </button>
-        </div>
-
-        <!-- Words Count Summary -->
-        <div class="flex items-center justify-between text-xs text-slate-400 font-bengali px-1">
-          <span>প্রদর্শিত হচ্ছে: <strong id="explorer-filtered-count" class="text-emerald-400 font-sans">0</strong> টি শব্দ</span>
-          <span>সর্টিং: কুরআনে পুনরাবৃত্তি (সর্বোচ্চ থেকে সর্বনিম্ন)</span>
-        </div>
-
-        <!-- Words Grid Container -->
-        <div id="explorer-words-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Injected via JavaScript -->
-        </div>
-
-        <!-- Empty State -->
-        <div id="explorer-empty-state" class="hidden glass-card p-12 rounded-2xl text-center space-y-3">
-          <div class="text-4xl">🔍</div>
-          <h3 class="text-lg font-bold text-white font-bengali">কোন শব্দ পাওয়া যায়নি</h3>
-          <p class="text-xs text-slate-400 font-bengali">আপনার সার্চ ফিল্টার পরিবর্তন করে পুনরায় চেষ্টা করুন।</p>
-        </div>
-      </section>
-
-      <!-- 3. INTERACTIVE MCQ QUIZ VIEW -->
-      <section id="view-quiz" class="tab-view hidden space-y-6">
-        <!-- Quiz Setup Card (Visible before quiz starts) -->
-        <div id="quiz-setup-card" class="glass-card p-8 rounded-2xl border border-white/10 max-w-2xl mx-auto space-y-6">
-          <div class="text-center space-y-2">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 mx-auto flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-500/10">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <!-- Daily Cards List Container -->
+            <div id="dashboard-daily-history-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Dynamically populated via JS -->
             </div>
-            <h2 class="text-2xl font-bold text-white font-bengali">ইন্টারেক্টিভ কুরআনিক কুইজ</h2>
-            <p class="text-xs text-slate-300 font-bengali max-w-md mx-auto">ট্রু র্যান্ডমাইজেশনের মাধ্যমে শব্দভাণ্ডারের দক্ষতা যাচাই করুন এবং দুর্বল শব্দগুলো আলাদা করুন।</p>
           </div>
 
-          <!-- 1. Quiz Source Selector -->
-          <div class="space-y-3">
-            <label class="block text-xs font-bold text-slate-300 font-bengali">১. কুইজের উৎস নির্বাচন করুন:</label>
-            <div class="grid grid-cols-1 gap-2.5">
-              <!-- Mode 1: Memorized Words (Primary Mode!) -->
-              <label class="quiz-source-option cursor-pointer p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-emerald-500/40 flex items-center justify-between transition-all">
-                <div class="flex items-center gap-3">
-                  <input type="radio" name="quiz-source" value="memorized" checked class="w-4 h-4 text-emerald-500 accent-emerald-500" />
-                  <div>
-                    <div class="text-sm font-bold text-emerald-400 font-bengali">শুধু মুখস্থ করা শব্দগুলো থেকে (প্রস্তাবিত)</div>
-                    <div class="text-xs text-slate-400 font-bengali">আপনি যেসব শব্দ "মুখস্থ হয়েছে" মার্ক করেছেন কেবল সেগুলো থেকে প্রশ্ন হবে</div>
-                  </div>
+          <!-- Quick Action Bento Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Action 1: Quiz -->
+            <div class="surface-card action-bento p-5 flex flex-col justify-between">
+              <div>
+                <div class="kpi-icon kpi-indigo w-10 h-10 mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
                 </div>
-                <span id="quiz-source-count-memorized" class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">0 শব্দ</span>
-              </label>
+                <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">ইন্টারেক্টিভ MCQ কুইজ</h3>
+                <p class="text-xs text-[#9CA3AF] font-bengali mt-1.5 leading-relaxed">শুধু মুখস্থ করা বা আজকের শেখা শব্দগুলো থেকে ট্রু র্যান্ডমাইজেশনে নিজেকে যাচাই করুন।</p>
+              </div>
+              <button class="btn-quick-nav btn-primary mt-5 w-full justify-center font-bengali" data-nav="quiz">
+                <span>কুইজ শুরু করুন</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
 
-              <!-- Mode 2: Today's Learned Words -->
-              <label class="quiz-source-option cursor-pointer p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between transition-all">
-                <div class="flex items-center gap-3">
-                  <input type="radio" name="quiz-source" value="today" class="w-4 h-4 text-emerald-500 accent-emerald-500" />
-                  <div>
-                    <div class="text-sm font-bold text-white font-bengali">আজকের শেখা শব্দগুলো থেকে</div>
-                    <div class="text-xs text-slate-400 font-bengali">আজকের দিনে আপনি যেসব শব্দ অনুশীলন করেছেন বা শিখেছেন</div>
-                  </div>
+            <!-- Action 2: 3D Flashcards -->
+            <div class="surface-card action-bento p-5 flex flex-col justify-between">
+              <div>
+                <div class="kpi-icon kpi-indigo w-10 h-10 mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="16" height="14" x="2" y="6" rx="2"/>
+                    <path d="M22 14V4a2 2 0 0 0-2-2H8"/>
+                  </svg>
                 </div>
-                <span id="quiz-source-count-today" class="px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">0 শব্দ</span>
-              </label>
+                <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">৩ডি ফ্ল্যাশকার্ড প্র্যাকটিস</h3>
+                <p class="text-xs text-[#9CA3AF] font-bengali mt-1.5 leading-relaxed">অ্যাক্টিভ রিকল মেথডে আরবি শব্দ দেখে অর্থ মনে করার অনুশীলন করুন।</p>
+              </div>
+              <button class="btn-quick-nav btn-secondary mt-5 w-full justify-center font-bengali" data-nav="flashcards">
+                <span>ফ্ল্যাশকার্ডে অনুশীলন</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
 
-              <!-- Mode 3: Specific Date Words (Date-wise Revision) -->
-              <label class="quiz-source-option cursor-pointer p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
-                <div class="flex items-center gap-3">
-                  <input type="radio" name="quiz-source" value="date" class="w-4 h-4 text-emerald-500 accent-emerald-500" />
-                  <div>
-                    <div class="text-sm font-bold text-white font-bengali">নির্দিষ্ট তারিখের শব্দ (তারিখ অনুযায়ী রিভিশন)</div>
-                    <div class="text-xs text-slate-400 font-bengali">যে তারিখে শেখা শব্দ রিভিশন করতে চান তা নির্বাচন করুন</div>
-                  </div>
+            <!-- Action 3: Explore Words -->
+            <div class="surface-card action-bento p-5 flex flex-col justify-between">
+              <div>
+                <div class="kpi-icon kpi-amber w-10 h-10 mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
                 </div>
-                <div class="flex items-center gap-2 self-end sm:self-auto">
-                  <select id="quiz-source-date-select" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-500/40 text-xs text-emerald-300 font-bengali focus:outline-none">
-                    <!-- Populated dynamically via JS -->
+                <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">কুরআনিক শব্দকোষ</h3>
+                <p class="text-xs text-[#9CA3AF] font-bengali mt-1.5 leading-relaxed">সব শব্দ ব্রাউজ করুন, ক্যাটাগরি ভিত্তিক ফিল্টার করুন এবং এক ক্লিকে স্ট্যাটাস পরিবর্তন করুন।</p>
+              </div>
+              <button class="btn-quick-nav btn-secondary mt-5 w-full justify-center font-bengali" data-nav="explorer">
+                <span>সব শব্দ দেখুন</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. WORD EXPLORER VIEW -->
+        <section id="view-explorer" class="tab-view hidden space-y-5">
+          <!-- Search & Filter Command Bar -->
+          <div class="surface-card p-5 space-y-4">
+            <!-- Top Row: Search & Status Segmented Tabs -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
+              <!-- Search Bar -->
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="text" id="explorer-search-input" placeholder="আরবি শব্দ, বাংলা অর্থ, উচ্চারণ বা শব্দমূল দিয়ে খুঁজুন..." class="input-search font-bengali" />
+                <button id="explorer-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#F3F4F6] text-xs px-1.5 py-0.5 rounded bg-white/5">✕</button>
+              </div>
+
+              <!-- Status Tabs -->
+              <div class="segmented-group overflow-x-auto scrollbar-none">
+                <button class="status-filter-btn active" data-status="all">সব শব্দ (<span id="count-all" class="tabular-nums">0</span>)</button>
+                <button class="status-filter-btn" data-status="remaining">বাকি আছে (<span id="count-remaining" class="tabular-nums">0</span>)</button>
+                <button class="status-filter-btn" data-status="memorized">মুখস্থ হয়েছে (<span id="count-memorized" class="tabular-nums">0</span>)</button>
+                <button class="status-filter-btn" data-status="review">রিভিশন দরকার (<span id="count-review" class="tabular-nums">0</span>)</button>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Thematic Categories & Word Type Filters -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/[0.08]">
+              <!-- Thematic Chips -->
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs text-[#9CA3AF] font-bengali mr-1">থিম:</span>
+                <button class="theme-chip active" data-theme="all">সব ক্যাটাগরি</button>
+                <button class="theme-chip" data-theme="দৈনন্দিন কাজ">দৈনন্দিন কাজ</button>
+                <button class="theme-chip" data-theme="বিশ্বাস ও ইবাদত">বিশ্বাস ও ইবাদত</button>
+                <button class="theme-chip" data-theme="সৃষ্টি ও প্রকৃতি">সৃষ্টি ও প্রকৃতি</button>
+                <button class="theme-chip" data-theme="মানুষ ও সম্পর্ক">মানুষ ও সম্পর্ক</button>
+                <button class="theme-chip" data-theme="অব্যয় ও সর্বনাম">অব্যয় ও সর্বনাম</button>
+                <button class="theme-chip" data-theme="অন্যান্য">অন্যান্য</button>
+              </div>
+
+              <!-- Type Filter Chips & Date Filter -->
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs text-[#9CA3AF] font-bengali mr-1">প্রকার:</span>
+                <button class="type-chip active" data-type="all">সব (১৫৪৪)</button>
+                <button class="type-chip" data-type="non-verb">অক্রিয়াপদ (১০০৬)</button>
+                <button class="type-chip" data-type="verb">ক্রিয়াপদ (৫০১)</button>
+
+                <!-- Date-wise Filter Dropdown -->
+                <div class="flex items-center gap-1.5 ml-auto bg-[#0F1115] px-2.5 py-1.5 rounded-lg border border-white/[0.08]">
+                  <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                    <line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+                  </svg>
+                  <span class="text-xs text-[#9CA3AF] font-bengali">তারিখ:</span>
+                  <select id="explorer-date-filter" class="bg-transparent text-xs text-[#F3F4F6] font-bengali focus:outline-none cursor-pointer">
+                    <option value="all" class="bg-[#161920] text-[#F3F4F6]">সব তারিখ</option>
                   </select>
-                  <span id="quiz-source-count-date" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">0 শব্দ</span>
                 </div>
-              </label>
+              </div>
+            </div>
+          </div>
 
-              <!-- Mode 4: All Words -->
-              <label class="quiz-source-option cursor-pointer p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between transition-all">
-                <div class="flex items-center gap-3">
-                  <input type="radio" name="quiz-source" value="all" class="w-4 h-4 text-emerald-500 accent-emerald-500" />
-                  <div>
-                    <div class="text-sm font-bold text-white font-bengali">সব শব্দ থেকে</div>
-                    <div class="text-xs text-slate-400 font-bengali">সম্পূর্ণ কুরআনিক শব্দ ডাটাবেস থেকে যেকোনো শব্দ আসবে</div>
+          <!-- Date-Active Filter Alert Banner -->
+          <div id="explorer-date-active-banner" class="hidden surface-card p-3.5 border-[#6366F1]/40 bg-[#6366F1]/10 flex items-center justify-between text-xs font-bengali text-[#C7D2FE]">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                <line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+              </svg>
+              <span><strong id="explorer-date-active-text">আজকের</strong> শেখা শব্দগুলো প্রদর্শিত হচ্ছে</span>
+            </div>
+            <button id="explorer-clear-date-filter" class="btn-ghost text-[11px] font-bold">
+              ফিল্টার মুছুন ✕
+            </button>
+          </div>
+
+          <!-- Words Count Summary -->
+          <div class="flex items-center justify-between text-xs text-[#9CA3AF] font-bengali px-1">
+            <span>প্রদর্শিত হচ্ছে: <strong id="explorer-filtered-count" class="text-[#F3F4F6] font-sans tabular-nums">0</strong> টি শব্দ</span>
+            <span>সর্টিং: কুরআনে পুনরাবৃত্তি (সর্বোচ্চ থেকে সর্বনিম্ন)</span>
+          </div>
+
+          <!-- Words Grid Container -->
+          <div id="explorer-words-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Injected via JavaScript -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="explorer-empty-state" class="hidden surface-card p-12 text-center space-y-3">
+            <div class="kpi-icon kpi-indigo w-12 h-12 mx-auto">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">কোন শব্দ পাওয়া যায়নি</h3>
+            <p class="text-xs text-[#9CA3AF] font-bengali">আপনার সার্চ ফিল্টার পরিবর্তন করে পুনরায় চেষ্টা করুন।</p>
+          </div>
+        </section>
+
+        <!-- 3. INTERACTIVE MCQ QUIZ VIEW -->
+        <section id="view-quiz" class="tab-view hidden space-y-6">
+          <!-- Quiz Setup Card -->
+          <div id="quiz-setup-card" class="surface-card p-7 max-w-2xl mx-auto space-y-6">
+            <div class="text-center space-y-2">
+              <div class="kpi-icon kpi-indigo w-12 h-12 mx-auto">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold text-[#F3F4F6] font-bengali">ইন্টারেক্টিভ কুরআনিক কুইজ</h2>
+              <p class="text-xs text-[#9CA3AF] font-bengali max-w-md mx-auto">ট্রু র্যান্ডমাইজেশনের মাধ্যমে শব্দভাণ্ডারের দক্ষতা যাচাই করুন এবং দুর্বল শব্দগুলো আলাদা করুন।</p>
+            </div>
+
+            <!-- 1. Quiz Source Selector -->
+            <div class="space-y-2.5">
+              <label class="block text-xs font-semibold text-[#9CA3AF] font-bengali">১. কুইজের উৎস নির্বাচন করুন:</label>
+              <div class="grid grid-cols-1 gap-2.5">
+                <!-- Mode 1: Memorized Words -->
+                <label class="quiz-source-option border-emerald-500/40">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="quiz-source" value="memorized" checked class="w-4 h-4 accent-[#6366F1]" />
+                    <div>
+                      <div class="text-sm font-semibold text-[#F3F4F6] font-bengali">শুধু মুখস্থ করা শব্দগুলো থেকে (প্রস্তাবিত)</div>
+                      <div class="text-xs text-[#9CA3AF] font-bengali">আপনি যেসব শব্দ "মুখস্থ হয়েছে" মার্ক করেছেন কেবল সেগুলো থেকে প্রশ্ন হবে</div>
+                    </div>
                   </div>
+                  <span id="quiz-source-count-memorized" class="badge-accent tabular-nums">0 শব্দ</span>
+                </label>
+
+                <!-- Mode 2: Today's Learned Words -->
+                <label class="quiz-source-option">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="quiz-source" value="today" class="w-4 h-4 accent-[#6366F1]" />
+                    <div>
+                      <div class="text-sm font-semibold text-[#F3F4F6] font-bengali">আজকের শেখা শব্দগুলো থেকে</div>
+                      <div class="text-xs text-[#9CA3AF] font-bengali">আজকের দিনে আপনি যেসব শব্দ অনুশীলন করেছেন বা শিখেছেন</div>
+                    </div>
+                  </div>
+                  <span id="quiz-source-count-today" class="badge-neutral tabular-nums">0 শব্দ</span>
+                </label>
+
+                <!-- Mode 3: Specific Date Words -->
+                <label class="quiz-source-option">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="quiz-source" value="date" class="w-4 h-4 accent-[#6366F1]" />
+                    <div>
+                      <div class="text-sm font-semibold text-[#F3F4F6] font-bengali">নির্দিষ্ট তারিখের শব্দ (তারিখ অনুযায়ী রিভিশন)</div>
+                      <div class="text-xs text-[#9CA3AF] font-bengali">যে তারিখে শেখা শব্দ রিভিশন করতে চান তা নির্বাচন করুন</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <select id="quiz-source-date-select" class="select-control font-bengali">
+                      <!-- Populated dynamically via JS -->
+                    </select>
+                    <span id="quiz-source-count-date" class="badge-neutral tabular-nums">0 শব্দ</span>
+                  </div>
+                </label>
+
+                <!-- Mode 4: All Words -->
+                <label class="quiz-source-option">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="quiz-source" value="all" class="w-4 h-4 accent-[#6366F1]" />
+                    <div>
+                      <div class="text-sm font-semibold text-[#F3F4F6] font-bengali">সব শব্দ থেকে</div>
+                      <div class="text-xs text-[#9CA3AF] font-bengali">সম্পূর্ণ কুরআনিক শব্দ ডাটাবেস থেকে যেকোনো শব্দ আসবে</div>
+                    </div>
+                  </div>
+                  <span id="quiz-source-count-all" class="badge-neutral tabular-nums">1544 শব্দ</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2. Question Count Selector -->
+            <div class="space-y-2.5">
+              <label class="block text-xs font-semibold text-[#9CA3AF] font-bengali">২. প্রশ্নের সংখ্যা নির্বাচন করুন:</label>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button class="quiz-count-btn active" data-count="5">৫টি</button>
+                <button class="quiz-count-btn" data-count="10">১০টি</button>
+                <button class="quiz-count-btn" data-count="15">১৫টি</button>
+                <button class="quiz-count-btn" data-count="20">২০টি</button>
+                <button class="quiz-count-btn" data-count="all">সম্পূর্ণ পুল</button>
+              </div>
+            </div>
+
+            <button id="btn-start-quiz" class="btn-primary w-full justify-center py-3 text-sm font-bengali">
+              <span>কুইজ শুরু করুন</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Active Quiz Question Screen -->
+          <div id="quiz-active-card" class="hidden surface-card p-6 sm:p-7 max-w-3xl mx-auto space-y-6">
+            <!-- Quiz Header -->
+            <div class="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+              <div class="flex items-center gap-2.5">
+                <span id="quiz-question-index" class="badge-accent font-bengali tabular-nums">প্রশ্ন ১ / ১০</span>
+                <span id="quiz-question-type" class="badge-neutral font-bengali">ক্রিয়াপদ</span>
+              </div>
+
+              <!-- Live Score Badges -->
+              <div class="flex items-center gap-2 text-xs font-semibold font-sans tabular-nums">
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
+                  <span>✓ সঠিক:</span>
+                  <span id="quiz-live-correct">0</span>
                 </div>
-                <span id="quiz-source-count-all" class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 font-mono text-xs font-bold">1544 শব্দ</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- 2. Question Count Selector -->
-          <div class="space-y-3">
-            <label class="block text-xs font-bold text-slate-300 font-bengali">২. প্রশ্নের সংখ্যা নির্বাচন করুন:</label>
-            <div class="flex items-center gap-2 flex-wrap">
-              <button class="quiz-count-btn active px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-white font-sans" data-count="5">৫টি</button>
-              <button class="quiz-count-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-sans" data-count="10">১০টি</button>
-              <button class="quiz-count-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-sans" data-count="15">১৫টি</button>
-              <button class="quiz-count-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-sans" data-count="20">২০টি</button>
-              <button class="quiz-count-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-sans" data-count="all">সম্পূর্ণ পুল</button>
-            </div>
-          </div>
-
-          <button id="btn-start-quiz" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm font-bengali transition-all shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2">
-            <span>কুইজ শুরু করুন</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </button>
-        </div>
-
-        <!-- Active Quiz Question Screen (Hidden initially) -->
-        <div id="quiz-active-card" class="hidden glass-card p-6 sm:p-8 rounded-2xl border border-white/10 max-w-3xl mx-auto space-y-6">
-          <!-- Quiz Header: Progress & Counters -->
-          <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-            <div class="flex items-center gap-3">
-              <span id="quiz-question-index" class="text-xs font-bold px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bengali">প্রশ্ন ১ / ১০</span>
-              <span id="quiz-question-type" class="text-xs text-slate-400 font-bengali">ক্রিয়াপদ</span>
-            </div>
-
-            <!-- Live Score Badges -->
-            <div class="flex items-center gap-3 text-xs font-bold font-sans">
-              <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/30 text-emerald-400">
-                <span>✓ সঠিক:</span>
-                <span id="quiz-live-correct">0</span>
-              </div>
-              <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-400">
-                <span>✗ ভুল:</span>
-                <span id="quiz-live-wrong">0</span>
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-400">
+                  <span>✗ ভুল:</span>
+                  <span id="quiz-live-wrong">0</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Progress Bar -->
-          <div class="w-full h-1.5 rounded-full bg-slate-900 border border-white/5 overflow-hidden">
-            <div id="quiz-progress-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 10%;"></div>
-          </div>
-
-          <!-- Question Prompt Container -->
-          <div class="text-center py-4 space-y-3">
-            <!-- Large Arabic Word -->
-            <div id="quiz-arabic-word" class="arabic-font text-5xl sm:text-6xl text-emerald-400 font-bold tracking-wide select-none">قَالَ</div>
-
-            <!-- Context Pills -->
-            <div class="flex items-center justify-center gap-2 flex-wrap">
-              <span id="quiz-pronunciation-pill" class="text-xs px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10 font-bengali">উচ্চারণ: ক্বলা</span>
-              <span id="quiz-root-pill" class="text-xs px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10 font-bengali">শব্দমূল: ق و ل</span>
-              <span id="quiz-freq-pill" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bengali">কুরআনে এসেছে: ১৬১৮ বার</span>
+            <!-- Progress Bar -->
+            <div class="progress-track h-1.5">
+              <div id="quiz-progress-bar" class="progress-fill" style="width: 10%;"></div>
             </div>
 
-            <!-- Exact Question Text -->
-            <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-white font-bengali pt-2">
-              "قَالَ" এর অর্থ কী?
-            </h3>
-          </div>
+            <!-- Question Prompt Container -->
+            <div class="text-center py-4 space-y-3.5">
+              <div id="quiz-arabic-word" class="arabic-font text-5xl sm:text-6xl text-[#F3F4F6] font-bold tracking-wide select-none">قَالَ</div>
 
-          <!-- 4 MCQ Options Grid -->
-          <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- 4 Clickable buttons injected via JS -->
-          </div>
+              <!-- Context Pills -->
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                <span id="quiz-pronunciation-pill" class="badge-neutral font-bengali">উচ্চারণ: ক্বলা</span>
+                <span id="quiz-root-pill" class="badge-neutral font-bengali">শব্দমূল: ق و ل</span>
+                <span id="quiz-freq-pill" class="badge-neutral font-bengali">কুরআনে এসেছে: ১৬১৮ বার</span>
+              </div>
 
-          <!-- Instant Feedback Message Area -->
-          <div id="quiz-feedback-banner" class="hidden p-3.5 rounded-xl border text-center font-bengali text-sm font-semibold transition-all">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Next Button & Auto-Advance Toggle -->
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
-            <div class="flex flex-wrap items-center gap-3">
-              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none font-bengali">
-                <input type="checkbox" id="quiz-auto-advance" checked class="w-4 h-4 rounded text-emerald-500 accent-emerald-500" />
-                <span>সঠিক হলে দ্রুত পরবর্তী প্রশ্নে যান (Auto Advance)</span>
-              </label>
-
-              <select id="quiz-auto-advance-speed" class="px-2 py-1 rounded-lg bg-slate-900 border border-white/15 text-[11px] text-emerald-300 font-bengali focus:outline-none focus:border-emerald-500 cursor-pointer" title="অটো অ্যাডভান্স গতি">
-                <option value="200" selected>⚡ সুপার ফাস্ট (০.২s)</option>
-                <option value="450">🚀 দ্রুত (০.৪৫s)</option>
-                <option value="850">⏱️ স্বাভাবিক (০.৮৫s)</option>
-              </select>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button id="btn-quiz-quit" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-400 hover:text-white font-bengali">কুইজ বন্ধ করুন</button>
-              <button id="btn-quiz-next" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs font-bengali transition-all shadow-md shadow-emerald-950/40 flex items-center gap-1.5" disabled>
-                <span>পরবর্তী প্রশ্ন →</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Comprehensive Post-Quiz Summary Screen (Hidden initially) -->
-        <div id="quiz-summary-card" class="hidden glass-card p-6 sm:p-8 rounded-2xl border border-white/10 max-w-3xl mx-auto space-y-6">
-          <div class="text-center space-y-2">
-            <div id="summary-badge-icon" class="text-5xl">🏆</div>
-            <h2 id="summary-title" class="text-2xl font-bold text-white font-bengali">মাশাআল্লাহ! কুইজ সম্পন্ন হয়েছে</h2>
-            <p id="summary-subtitle" class="text-xs text-slate-300 font-bengali">আপনার আজকের ফলাফল ও পর্যালোচনামূলক বিশ্লেষণ</p>
-          </div>
-
-          <!-- 4 Metric Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="glass-card p-4 rounded-xl border border-white/10 text-center">
-              <span class="text-xs text-slate-400 font-bengali">মোট প্রশ্ন</span>
-              <div id="summary-total-questions" class="text-2xl font-extrabold text-white font-sans mt-1">10</div>
-            </div>
-            <div class="glass-card p-4 rounded-xl border border-emerald-500/30 text-center bg-emerald-950/20">
-              <span class="text-xs text-emerald-300 font-bengali">সঠিক উত্তর</span>
-              <div id="summary-right-answers" class="text-2xl font-extrabold text-emerald-400 font-sans mt-1">8</div>
-            </div>
-            <div class="glass-card p-4 rounded-xl border border-rose-500/30 text-center bg-rose-950/20">
-              <span class="text-xs text-rose-300 font-bengali">ভুল উত্তর</span>
-              <div id="summary-wrong-answers" class="text-2xl font-extrabold text-rose-400 font-sans mt-1">2</div>
-            </div>
-            <div class="glass-card p-4 rounded-xl border border-cyan-500/30 text-center bg-cyan-950/20">
-              <span class="text-xs text-cyan-300 font-bengali">সঠিকতার হার</span>
-              <div id="summary-accuracy" class="text-2xl font-extrabold text-cyan-400 font-sans mt-1">80%</div>
-            </div>
-          </div>
-
-          <!-- Mistake Review Section (ভুল উত্তরগুলোর তালিকা) -->
-          <div id="summary-mistakes-section" class="space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-rose-300 font-bengali flex items-center gap-1.5">
-                <span>⚠️ ভুল উত্তরগুলোর পর্যালোচনা</span>
-                <span id="summary-mistakes-count" class="px-2 py-0.2 rounded-full bg-rose-500/20 text-rose-300 text-xs">2 টি</span>
+              <!-- Exact Question Text -->
+              <h3 id="quiz-question-text" class="text-lg sm:text-xl font-semibold text-[#F3F4F6] font-bengali pt-1">
+                "قَالَ" এর অর্থ কী?
               </h3>
-
-              <!-- One-Click Button: Send Mistakes to Review -->
-              <button id="btn-send-mistakes-to-review" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs font-bengali transition-all flex items-center gap-1 shadow-md shadow-amber-950/30">
-                <span>ভুলগুলো 'আবার পড়ব' লিস্টে পাঠান</span>
-              </button>
             </div>
 
-            <!-- Mistakes Table -->
-            <div class="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/60">
-              <table class="w-full text-left text-xs font-bengali">
-                <thead class="bg-white/5 text-slate-400 border-b border-white/10">
-                  <tr>
-                    <th class="p-3">আরবি শব্দ</th>
-                    <th class="p-3">আপনার উত্তর (ভুল)</th>
-                    <th class="p-3">সঠিক অর্থ</th>
-                    <th class="p-3 text-right">অ্যাকশন</th>
-                  </tr>
-                </thead>
-                <tbody id="summary-mistakes-tbody" class="divide-y divide-white/5 text-slate-300">
-                  <!-- Rows injected dynamically -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-white/10">
-            <button id="btn-quiz-retry-mistakes" class="px-5 py-2.5 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-white font-bold text-xs font-bengali transition-all shadow-md">
-              ভুলগুলো নিয়ে কুইজ দিন
-            </button>
-            <button id="btn-quiz-restart" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs font-bengali transition-all shadow-md">
-              নতুন কুইজ শুরু করুন
-            </button>
-            <button class="btn-quick-nav px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-xs font-bengali" data-nav="explorer">
-              শব্দকোষে ফিরে যান
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. 3D FLASHCARDS VIEW -->
-      <section id="view-flashcards" class="tab-view hidden space-y-6">
-        <div class="max-w-2xl mx-auto space-y-6">
-          <!-- Flashcard Toolbar -->
-          <div class="glass-card p-4 rounded-xl border border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-400 font-bengali">ফিল্টার:</span>
-              <select id="flashcard-filter-select" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-emerald-500 font-bengali">
-                <option value="all" class="bg-slate-900">সব শব্দ</option>
-                <option value="remaining" class="bg-slate-900">বাকি আছে</option>
-                <option value="memorized" class="bg-slate-900">শুধু মুখস্থ শব্দ</option>
-                <option value="review" class="bg-slate-900">রিভিশন দরকার</option>
-              </select>
+            <!-- 4 MCQ Options Grid -->
+            <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- 4 Clickable buttons injected via JS -->
             </div>
 
-            <!-- Pronunciation toggle -->
-            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none font-bengali">
-              <input type="checkbox" id="flashcard-toggle-pronounce" checked class="w-4 h-4 rounded text-emerald-500 accent-emerald-500" />
-              <span>বাংলা উচ্চারণ দেখান</span>
-            </label>
-
-            <!-- Card Counter -->
-            <div class="text-xs font-mono text-emerald-400 bg-emerald-950/40 px-2.5 py-1 rounded-md border border-emerald-500/30">
-              কার্ড: <span id="flashcard-current-idx">1</span> / <span id="flashcard-total-count">0</span>
+            <!-- Instant Feedback Banner -->
+            <div id="quiz-feedback-banner" class="hidden p-3.5 rounded-xl border text-center font-bengali text-sm font-semibold transition-all">
+              <!-- Populated dynamically -->
             </div>
-          </div>
 
-          <!-- 3D Flip Card Container -->
-          <div class="perspective-container h-80 sm:h-96 w-full cursor-pointer select-none" id="flashcard-card-container">
-            <div id="flashcard-inner" class="flashcard-3d-inner w-full h-full relative rounded-2xl transition-transform duration-500">
-              <!-- FRONT FACE (Arabic First) -->
-              <div class="flashcard-face flashcard-front absolute inset-0 glass-card rounded-2xl border border-white/15 p-8 flex flex-col justify-between items-center text-center shadow-2xl">
-                <div class="w-full flex justify-between items-center text-xs text-slate-400 font-bengali">
-                  <span id="fc-front-theme" class="px-2 py-0.5 rounded bg-white/5 border border-white/10">দৈনন্দিন কাজ</span>
-                  <span id="fc-front-freq" class="text-amber-400 font-sans">কুরআনে ১৬১৮ বার</span>
-                </div>
+            <!-- Footer Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="flex items-center gap-2 text-xs text-[#9CA3AF] cursor-pointer select-none font-bengali">
+                  <input type="checkbox" id="quiz-auto-advance" checked class="w-4 h-4 rounded accent-[#6366F1]" />
+                  <span>সঠিক হলে দ্রুত পরবর্তী প্রশ্নে যান (Auto Advance)</span>
+                </label>
 
-                <div class="space-y-4 my-auto">
-                  <div id="fc-front-arabic" class="arabic-font text-6xl sm:text-7xl text-emerald-400 font-bold tracking-wide">قَالَ</div>
-                  <div id="fc-front-pronounce" class="text-base text-slate-300 font-bengali">উচ্চারণ: ক্বলা</div>
-                  <div id="fc-front-root" class="text-xs text-slate-400 font-bengali">শব্দমূল: ق و ل • ফর্ম: I</div>
-                </div>
-
-                <div class="text-xs text-slate-400 font-bengali flex items-center gap-1.5 opacity-80">
-                  <svg class="w-4 h-4 text-emerald-400 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
-                  <span>অর্থ দেখতে কার্ডে ক্লিক করুন অথবা স্পেসবার চাপুন</span>
-                </div>
+                <select id="quiz-auto-advance-speed" class="select-control text-[11px] font-bengali" title="অটো অ্যাডভান্স গতি">
+                  <option value="200" selected>⚡ সুপার ফাস্ট (০.২s)</option>
+                  <option value="450">🚀 দ্রুত (০.৪৫s)</option>
+                  <option value="850">⏱️ স্বাভাবিক (০.৮৫s)</option>
+                </select>
               </div>
 
-              <!-- BACK FACE (Meaning & Details) -->
-              <div class="flashcard-face flashcard-back absolute inset-0 glass-card rounded-2xl border border-emerald-500/30 p-8 flex flex-col justify-between items-center text-center shadow-2xl bg-[#0d1627]/95">
-                <div class="w-full flex justify-between items-center text-xs text-slate-400 font-bengali">
-                  <span id="fc-back-type" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ক্রিয়াপদ</span>
-                  <span id="fc-back-serial" class="font-sans text-slate-400">নং ১</span>
-                </div>
-
-                <div class="space-y-3 my-auto">
-                  <div id="fc-back-arabic-small" class="arabic-font text-3xl text-emerald-400 font-bold">قَالَ</div>
-                  <div id="fc-back-meaning" class="text-3xl font-extrabold text-white font-bengali">বলা</div>
-                  <div id="fc-back-pronounce" class="text-sm text-cyan-300 font-bengali">উচ্চারণ: ক্বলা</div>
-                  <p id="fc-back-category-desc" class="text-xs text-slate-300 font-bengali max-w-sm">কুরআনে এই শব্দটি অন্যতম সর্বাধিক ব্যবহৃত শব্দ।</p>
-                </div>
-
-                <div class="text-xs text-slate-400 font-bengali flex items-center gap-1.5 opacity-80">
-                  <span>ঘুরিয়ে সামনে যেতে ক্লিক করুন</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Flashcard Status Buttons (One-Click Toggle) -->
-          <div class="flex items-center justify-center gap-3">
-            <button id="fc-btn-toggle-memorized" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-500 text-xs font-bold font-bengali text-slate-300 hover:text-emerald-300 transition-all flex items-center gap-1.5">
-              <span>✓ মুখস্থ হয়েছে</span>
-            </button>
-            <button id="fc-btn-toggle-review" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-500 text-xs font-bold font-bengali text-slate-300 hover:text-amber-300 transition-all flex items-center gap-1.5">
-              <span>🔖 আবার পড়ব</span>
-            </button>
-          </div>
-
-          <!-- Flashcard Navigation Controls -->
-          <div class="flex items-center justify-between gap-4 pt-2">
-            <button id="fc-btn-prev" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 font-bengali flex items-center gap-1 transition-all">
-              <span>← পূর্ববর্তী</span>
-            </button>
-
-            <div class="flex items-center gap-2">
-              <button id="fc-btn-shuffle" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all text-xs" title="র্যান্ডমাইজ করুন (Shuffle)">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              </button>
-              <button id="fc-btn-flip" class="px-4 py-2 rounded-xl bg-emerald-600/80 hover:bg-emerald-500 text-white font-semibold text-xs font-bengali transition-all">
-                কার্ড উল্টান (Space)
-              </button>
-            </div>
-
-            <button id="fc-btn-next" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 font-bengali flex items-center gap-1 transition-all">
-              <span>পরবর্তী →</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. SETTINGS & PERSISTENCE VIEW -->
-      <section id="view-settings" class="tab-view hidden space-y-6">
-        <div class="max-w-3xl mx-auto space-y-6">
-          <!-- Bulletproof Persistence Status Card -->
-          <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-                </div>
-                <div>
-                  <h3 class="text-base font-bold text-white font-bengali">বুলেটপ্রুফ পারসিস্টেন্ট ডাটা স্টোরেজ</h3>
-                  <p class="text-xs text-slate-300 font-bengali">অ্যাপ ডিলিট বা রি-ইন্সটল করলেও আপনার কোনো অগ্রগতি হারাবে না।</p>
-                </div>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">সুরক্ষিত</span>
-            </div>
-
-            <!-- Path Box -->
-            <div class="p-3 rounded-xl bg-black/40 border border-white/10 space-y-1">
-              <div class="text-[11px] text-slate-400 font-bengali">নির্দিষ্ট ডাটা স্টোরেজ ফোল্ডার:</div>
-              <div class="flex items-center justify-between gap-3">
-                <code id="settings-storage-path" class="text-xs font-mono text-emerald-300 truncate">C:\AL1_Quranic_Vocubelry_Data</code>
-                <button id="btn-settings-open-folder" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs font-bengali flex items-center gap-1 shrink-0 transition-all">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-                  <span>ফোল্ডার খুলুন</span>
+              <div class="flex items-center gap-2">
+                <button id="btn-quiz-quit" class="btn-ghost font-bengali">কুইজ বন্ধ করুন</button>
+                <button id="btn-quiz-next" class="btn-primary font-bengali" disabled>
+                  <span>পরবর্তী প্রশ্ন →</span>
                 </button>
               </div>
             </div>
-
-            <!-- Integrity details -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-bengali">
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <div class="text-slate-400">মেইন ডাটাবেস:</div>
-                <div class="text-emerald-400 font-bold mt-1">user_progress.json</div>
-                <div class="text-[11px] text-slate-400">এটমিক ভ্যালিডেশন অ্যাক্টিভ</div>
-              </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <div class="text-slate-400">রোলিং ব্যাকআপ ১:</div>
-                <div class="text-cyan-400 font-bold mt-1">backup_1.json</div>
-                <div class="text-[11px] text-slate-400">পাওয়ার কাট প্রটেকশন</div>
-              </div>
-              <div class="p-3 rounded-xl bg-white/5 border border-white/5">
-                <div class="text-slate-400">রোলিং ব্যাকআপ ২:</div>
-                <div class="text-cyan-400 font-bold mt-1">backup_2.json</div>
-                <div class="text-[11px] text-slate-400">সেফটি ফেইলওভার</div>
-              </div>
-            </div>
           </div>
 
-          <!-- Manual Export & Import Card -->
-          <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-4">
-            <h3 class="text-base font-bold text-white font-bengali">ম্যানুয়াল ব্যাকআপ ও রিস্টোর</h3>
-            <p class="text-xs text-slate-300 font-bengali">আপনার অগ্রগতির ফাইল যেকোনো সময় এক্সপোর্ট করে সংরক্ষণ করতে পারেন অথবা অন্য কম্পিউটারে ইমপোর্ট করতে পারেন।</p>
+          <!-- Post-Quiz Summary Screen -->
+          <div id="quiz-summary-card" class="hidden surface-card p-6 sm:p-7 max-w-3xl mx-auto space-y-6">
+            <div class="text-center space-y-2">
+              <div id="summary-badge-icon" class="text-4xl">🏆</div>
+              <h2 id="summary-title" class="text-xl font-bold text-[#F3F4F6] font-bengali">মাশাআল্লাহ! কুইজ সম্পন্ন হয়েছে</h2>
+              <p id="summary-subtitle" class="text-xs text-[#9CA3AF] font-bengali">আপনার আজকের ফলাফল ও পর্যালোচনামূলক বিশ্লেষণ</p>
+            </div>
 
-            <div class="flex flex-wrap items-center gap-3">
-              <button id="btn-export-json" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs font-bengali flex items-center gap-2 transition-all shadow-md shadow-cyan-950/40">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                <span>ব্যাকআপ এক্সপোর্ট করুন (Export JSON)</span>
+            <!-- 4 Metric Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="surface-inset p-4 rounded-xl text-center">
+                <span class="text-xs text-[#9CA3AF] font-bengali">মোট প্রশ্ন</span>
+                <div id="summary-total-questions" class="text-2xl font-bold text-[#F3F4F6] font-sans tabular-nums mt-1">10</div>
+              </div>
+              <div class="surface-inset p-4 rounded-xl text-center border-emerald-500/25">
+                <span class="text-xs text-emerald-400 font-bengali">সঠিক উত্তর</span>
+                <div id="summary-right-answers" class="text-2xl font-bold text-emerald-400 font-sans tabular-nums mt-1">8</div>
+              </div>
+              <div class="surface-inset p-4 rounded-xl text-center border-rose-500/25">
+                <span class="text-xs text-rose-400 font-bengali">ভুল উত্তর</span>
+                <div id="summary-wrong-answers" class="text-2xl font-bold text-rose-400 font-sans tabular-nums mt-1">2</div>
+              </div>
+              <div class="surface-inset p-4 rounded-xl text-center border-[#6366F1]/30">
+                <span class="text-xs text-[#818CF8] font-bengali">সঠিকতার হার</span>
+                <div id="summary-accuracy" class="text-2xl font-bold text-[#818CF8] font-sans tabular-nums mt-1">80%</div>
+              </div>
+            </div>
+
+            <!-- Mistake Review Section -->
+            <div id="summary-mistakes-section" class="space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-sm font-semibold text-rose-300 font-bengali flex items-center gap-2">
+                  <span>⚠️ ভুল উত্তরগুলোর পর্যালোচনা</span>
+                  <span id="summary-mistakes-count" class="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/25 text-rose-300 text-xs tabular-nums">2 টি</span>
+                </h3>
+
+                <button id="btn-send-mistakes-to-review" class="btn-amber-sm font-bengali">
+                  <span>ভুলগুলো 'আবার পড়ব' লিস্টে পাঠান</span>
+                </button>
+              </div>
+
+              <!-- Mistakes Table -->
+              <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0F1115]">
+                <table class="w-full text-left text-xs font-bengali">
+                  <thead class="bg-[#1F242D]/60 text-[#9CA3AF] border-b border-white/[0.08]">
+                    <tr>
+                      <th class="p-3 font-medium">আরবি শব্দ</th>
+                      <th class="p-3 font-medium">আপনার উত্তর (ভুল)</th>
+                      <th class="p-3 font-medium">সঠিক অর্থ</th>
+                      <th class="p-3 text-right font-medium">অ্যাকশন</th>
+                    </tr>
+                  </thead>
+                  <tbody id="summary-mistakes-tbody" class="divide-y divide-white/[0.06] text-[#F3F4F6]">
+                    <!-- Rows injected dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-4 border-t border-white/[0.08]">
+              <button id="btn-quiz-retry-mistakes" class="btn-amber font-bengali">
+                ভুলগুলো নিয়ে কুইজ দিন
               </button>
+              <button id="btn-quiz-restart" class="btn-primary font-bengali">
+                নতুন কুইজ শুরু করুন
+              </button>
+              <button class="btn-quick-nav btn-secondary font-bengali" data-nav="explorer">
+                শব্দকোষে ফিরে যান
+              </button>
+            </div>
+          </div>
+        </section>
 
-              <label class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs font-bengali flex items-center gap-2 cursor-pointer transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                <span>ব্যাকআপ ইমপোর্ট করুন (Import JSON)</span>
-                <input type="file" id="input-import-json" accept=".json" class="hidden" />
+        <!-- 4. 3D FLASHCARDS VIEW -->
+        <section id="view-flashcards" class="tab-view hidden space-y-6">
+          <div class="max-w-2xl mx-auto space-y-5">
+            <!-- Flashcard Toolbar -->
+            <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-[#9CA3AF] font-bengali">ফিল্টার:</span>
+                <select id="flashcard-filter-select" class="select-control font-bengali">
+                  <option value="all" class="bg-[#161920]">সব শব্দ</option>
+                  <option value="remaining" class="bg-[#161920]">বাকি আছে</option>
+                  <option value="memorized" class="bg-[#161920]">শুধু মুখস্থ শব্দ</option>
+                  <option value="review" class="bg-[#161920]">রিভিশন দরকার</option>
+                </select>
+              </div>
+
+              <!-- Pronunciation toggle -->
+              <label class="flex items-center gap-2 text-xs text-[#9CA3AF] cursor-pointer select-none font-bengali">
+                <input type="checkbox" id="flashcard-toggle-pronounce" checked class="w-4 h-4 rounded accent-[#6366F1]" />
+                <span>বাংলা উচ্চারণ দেখান</span>
               </label>
-            </div>
-          </div>
 
-          <!-- Scraper & Sync Settings -->
-          <div class="glass-card p-6 rounded-2xl border border-white/10 space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-base font-bold text-white font-bengali">qarabic.net ডাটা সিঙ্ক্রোনাইজেশন</h3>
-                <p class="text-xs text-slate-300 font-bengali">https://qarabic.net/quranic-word/ থেকে নতুন বা সম্পূর্ণ ১০০০+ কুরআনিক শব্দ ডাউনলোড ও আপডেট করুন।</p>
+              <!-- Card Counter -->
+              <div class="badge-accent font-mono tabular-nums">
+                কার্ড: <span id="flashcard-current-idx">1</span> / <span id="flashcard-total-count">0</span>
               </div>
-              <span id="settings-words-count" class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-lg border border-emerald-500/30">1544 টি শব্দ</span>
             </div>
 
-            <div class="flex items-center gap-3">
-              <button id="btn-settings-sync" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs font-bengali flex items-center gap-2 transition-all shadow-md shadow-emerald-950/40">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                <span>Sync All 1000+ Words from qarabic.net</span>
+            <!-- 3D Flip Card Container -->
+            <div class="perspective-container h-80 sm:h-96 w-full cursor-pointer select-none" id="flashcard-card-container">
+              <div id="flashcard-inner" class="flashcard-3d-inner w-full h-full relative rounded-2xl">
+                <!-- FRONT FACE -->
+                <div class="flashcard-face flashcard-front absolute inset-0 surface-card p-7 flex flex-col justify-between items-center text-center">
+                  <div class="w-full flex justify-between items-center text-xs text-[#9CA3AF] font-bengali">
+                    <span id="fc-front-theme" class="badge-neutral">দৈনন্দিন কাজ</span>
+                    <span id="fc-front-freq" class="text-amber-400 font-sans tabular-nums">কুরআনে ১৬১৮ বার</span>
+                  </div>
+
+                  <div class="space-y-4 my-auto">
+                    <div id="fc-front-arabic" class="arabic-font text-6xl sm:text-7xl text-[#F3F4F6] font-bold tracking-wide">قَالَ</div>
+                    <div id="fc-front-pronounce" class="text-base text-[#D1D5DB] font-bengali">উচ্চারণ: ক্বলা</div>
+                    <div id="fc-front-root" class="text-xs text-[#9CA3AF] font-bengali">শব্দমূল: ق و ل • ফর্ম: I</div>
+                  </div>
+
+                  <div class="text-xs text-[#9CA3AF] font-bengali flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                    </svg>
+                    <span>অর্থ দেখতে কার্ডে ক্লিক করুন অথবা স্পেসবার চাপুন</span>
+                  </div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div class="flashcard-face flashcard-back absolute inset-0 surface-card flashcard-back-surface p-7 flex flex-col justify-between items-center text-center">
+                  <div class="w-full flex justify-between items-center text-xs text-[#9CA3AF] font-bengali">
+                    <span id="fc-back-type" class="badge-accent">ক্রিয়াপদ</span>
+                    <span id="fc-back-serial" class="font-sans text-[#9CA3AF] tabular-nums">নং ১</span>
+                  </div>
+
+                  <div class="space-y-3 my-auto">
+                    <div id="fc-back-arabic-small" class="arabic-font text-3xl text-[#818CF8] font-bold">قَالَ</div>
+                    <div id="fc-back-meaning" class="text-3xl font-bold text-[#F3F4F6] font-bengali">বলা</div>
+                    <div id="fc-back-pronounce" class="text-sm text-[#9CA3AF] font-bengali">উচ্চারণ: ক্বলা</div>
+                    <p id="fc-back-category-desc" class="text-xs text-[#9CA3AF] font-bengali max-w-sm">কুরআনে এই শব্দটি অন্যতম সর্বাধিক ব্যবহৃত শব্দ।</p>
+                  </div>
+
+                  <div class="text-xs text-[#9CA3AF] font-bengali flex items-center gap-1.5">
+                    <span>ঘুরিয়ে সামনে যেতে ক্লিক করুন</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flashcard Status Toggles -->
+            <div class="flex items-center justify-center gap-3">
+              <button id="fc-btn-toggle-memorized" class="btn-secondary font-bengali">
+                <span>✓ মুখস্থ হয়েছে</span>
               </button>
-              <span id="sync-status-msg" class="text-xs text-slate-400 font-bengali"></span>
+              <button id="fc-btn-toggle-review" class="btn-secondary font-bengali">
+                <span>🔖 আবার পড়ব</span>
+              </button>
+            </div>
+
+            <!-- Flashcard Navigation Dock -->
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <button id="fc-btn-prev" class="btn-ghost font-bengali">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                <span>পূর্ববর্তী</span>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button id="fc-btn-shuffle" class="btn-ghost px-2.5" title="র্যান্ডমাইজ করুন (Shuffle)">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/>
+                    <path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/>
+                    <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>
+                  </svg>
+                </button>
+                <button id="fc-btn-flip" class="btn-primary font-bengali">
+                  কার্ড উল্টান (Space)
+                </button>
+              </div>
+
+              <button id="fc-btn-next" class="btn-ghost font-bengali">
+                <span>পরবর্তী</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+
+        <!-- 5. SETTINGS & PERSISTENCE VIEW -->
+        <section id="view-settings" class="tab-view hidden space-y-5">
+          <div class="max-w-3xl mx-auto space-y-5">
+            <!-- Persistence Status Card -->
+            <div class="surface-card p-6 space-y-5">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="kpi-icon kpi-emerald w-10 h-10">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                      <path d="M3 5V19A9 3 0 0 0 21 19V5"/>
+                      <path d="M3 12A9 3 0 0 0 21 12"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">বুলেটপ্রুফ পারসিস্টেন্ট ডাটা স্টোরেজ</h3>
+                    <p class="text-xs text-[#9CA3AF] font-bengali">অ্যাপ ডিলিট বা রি-ইন্সটল করলেও আপনার কোনো অগ্রগতি হারাবে না।</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-semibold border border-emerald-500/25 shrink-0">সুরক্ষিত</span>
+              </div>
+
+              <!-- Path Box -->
+              <div class="surface-inset p-3.5 rounded-xl space-y-1.5">
+                <div class="text-[11px] text-[#9CA3AF] font-bengali">নির্দিষ্ট ডাটা স্টোরেজ ফোল্ডার:</div>
+                <div class="flex items-center justify-between gap-3">
+                  <code id="settings-storage-path" class="text-xs font-mono text-[#D1D5DB] truncate">C:\AL1_Quranic_Vocubelry_Data</code>
+                  <button id="btn-settings-open-folder" class="btn-primary-xs font-bengali shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+                    </svg>
+                    <span>ফোল্ডার খুলুন</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Integrity Details -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bengali">
+                <div class="surface-inset p-3.5 rounded-xl">
+                  <div class="text-[#9CA3AF]">মেইন ডাটাবেস</div>
+                  <div class="text-emerald-400 font-semibold font-mono mt-1">user_progress.json</div>
+                  <div class="text-[11px] text-[#6B7280] mt-0.5">এটমিক ভ্যালিডেশন অ্যাক্টিভ</div>
+                </div>
+                <div class="surface-inset p-3.5 rounded-xl">
+                  <div class="text-[#9CA3AF]">রোলিং ব্যাকআপ ১</div>
+                  <div class="text-[#818CF8] font-semibold font-mono mt-1">backup_1.json</div>
+                  <div class="text-[11px] text-[#6B7280] mt-0.5">পাওয়ার কাট প্রটেকশন</div>
+                </div>
+                <div class="surface-inset p-3.5 rounded-xl">
+                  <div class="text-[#9CA3AF]">রোলিং ব্যাকআপ ২</div>
+                  <div class="text-[#818CF8] font-semibold font-mono mt-1">backup_2.json</div>
+                  <div class="text-[11px] text-[#6B7280] mt-0.5">সেফটি ফেইলওভার</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Manual Export & Import Card -->
+            <div class="surface-card p-6 space-y-4">
+              <div>
+                <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">ম্যানুয়াল ব্যাকআপ ও রিস্টোর</h3>
+                <p class="text-xs text-[#9CA3AF] font-bengali mt-1">আপনার অগ্রগতির ফাইল যেকোনো সময় এক্সপোর্ট করে সংরক্ষণ করতে পারেন অথবা অন্য কম্পিউটারে ইমপোর্ট করতে পারেন।</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button id="btn-export-json" class="btn-primary font-bengali">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                  </svg>
+                  <span>ব্যাকআপ এক্সপোর্ট করুন (Export JSON)</span>
+                </button>
+
+                <label class="btn-secondary cursor-pointer font-bengali">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
+                  </svg>
+                  <span>ব্যাকআপ ইমপোর্ট করুন (Import JSON)</span>
+                  <input type="file" id="input-import-json" accept=".json" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Scraper & Sync Settings -->
+            <div class="surface-card p-6 space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">qarabic.net ডাটা সিঙ্ক্রোনাইজেশন</h3>
+                  <p class="text-xs text-[#9CA3AF] font-bengali mt-1">https://qarabic.net/quranic-word/ থেকে নতুন বা সম্পূর্ণ ১০০০+ কুরআনিক শব্দ ডাউনলোড ও আপডেট করুন।</p>
+                </div>
+                <span id="settings-words-count" class="badge-accent font-mono tabular-nums shrink-0">1544 টি শব্দ</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button id="btn-settings-sync" class="btn-primary font-bengali">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+                  </svg>
+                  <span>Sync All 1000+ Words from qarabic.net</span>
+                </button>
+                <span id="sync-status-msg" class="text-xs text-[#9CA3AF] font-bengali"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <!-- Global Toast Notification -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-      <div id="toast-inner" class="px-4 py-3 rounded-xl border font-bengali text-xs font-semibold shadow-xl flex items-center gap-2 bg-[#0d1627]/95 border-emerald-500/40 text-emerald-300">
+      <div id="toast-inner" class="px-4 py-3 rounded-xl border font-bengali text-xs font-semibold flex items-center gap-2">
         <span id="toast-icon">✓</span>
         <span id="toast-message">সফলভাবে সংরক্ষিত হয়েছে</span>
       </div>
@@ -819,4 +960,3 @@
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
-

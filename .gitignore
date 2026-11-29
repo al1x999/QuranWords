@@ -10,6 +10,7 @@ src-tauri/target/
 
 # Compiled Binaries & Installers
 *.exe
+!AL1_Quranic_Vocubelry.exe
 *.msi
 *.dll
 *.pdb

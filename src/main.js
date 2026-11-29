@@ -948,19 +948,232 @@ function renderWordExplorer() {
 window.speakArabic = speakArabicWord;
 
 // =========================================================
-// 4. INTERACTIVE MCQ QUIZ SYSTEM (Exact Format & True Randomization)
+// 4. INTERACTIVE MCQ QUIZ SYSTEM (Hard Semantic Micro-Cluster Distractors)
 // =========================================================
 
+const QUIZ_PROPER_NAME_RE = /(মূসা|ইবরাহীম|ইব্রাহীম|ঈসা|নূহ|ফিরআউন|ফেরাউন|আদম|ইউসুফ|দাঊদ|দাউদ|সুলাইমান|মারইয়াম|মরিয়ম|হারূন|হারুন|লূত|লুত|ইসমাঈল|ইসহাক|ইয়াকূব|ইয়াকুব|শুআইব|সালেহ|হূদ|হুদ|যাকারিয়া|ইয়াহইয়া|আইয়ূব|ইউনুস|ইলইয়াস|কারূন|ক্বারূন|ইসরাঈল|মক্কা|মদীনা|আদ|সামূদ|মাদইয়ান|জিবরীল|মুহাম্মাদ|আহমাদ)/;
+const QUIZ_PERSONAL_PRONOUN_RE = /^(আমি|আমরা|তুমি|তোমরা|সে|তারা|তিনি|তাঁরা|আমার|আমাদের|তোমার|তোমাদের|তার|তাদের|তাঁর|তাঁদের|নিজ|নিজে|নিজের|নিজেরা|স্বয়ং)$/;
+const QUIZ_DEMONSTRATIVE_RE = /^(এটি|ওটি|এটা|ওটা|এই|ঐ|ইহা|উহা|ওরা|ইহারা|উহারা|এগুলো|ওগুলো|যারা|যে|যাকে|যাদের|যাহা|তাহা|যা)$/;
+const QUIZ_INTERROGATIVE_RE = /^(কে|কারা|কাদের|কাকে|কি|কী|কেন|কোথায়|কখন|কিভাবে|কত|কোন|কোন্)$/;
+const QUIZ_PARTICLE_RE = /^(থেকে|হতে|মধ্যে|ভিতরে|ভেতরে|উপরে|উপর|নিচে|সামনে|পেছনে|পিছনে|দিকে|প্রতি|কাছে|নিকটে|পূর্বে|আগে|পরে|সাথে|সঙ্গে|ছাড়া|ব্যতীত|জন্য|কারণে|সম্পর্কে|বিষয়ে|তরে|দ্বারা|দিয়ে|নিয়ে|অথবা|এবং|আর|কিন্তু|বরং|তবে|সুতরাং|অতএব|অতঃপর|তারপর|যদি|যখন|তখন|যেমন|যেন|যতক্ষণ|নিশ্চয়|অবশ্যই|সম্ভবত|কেবল|শুধু|মাত্র|না|নয়|কখনও|সবসময়|এখন|আজ)$/;
+const QUIZ_ATTR_RE = /(সর্ব|ময়$|শীল$|কারী$|দাতা$|হীন$|পূর্ণ$|কঠিন|বিশাল|ব্যাপক|বিরাট|মহা|উত্তম|ভালো|মন্দ|খারাপ|কঠোর|সহজ|সৎ|অসৎ|পবিত্র|অপবিত্র|জ্ঞানী|দয়ালু|করুণাময়|অত্যাচারী|বিশ্বাসী|অস্বীকারকারী|সত্যবাদী|মিথ্যাবাদী|বৈধ|অবৈধ|হালাল|হারাম|নিষিদ্ধ|সফলকাম|ক্ষতিগ্রস্ত|গণ$|রা$|বৃন্দ$)/;
+
+const QUIZ_MICRO_DOMAINS = {
+  family: /(পিতা|বাবা|মাতা|মা|ভাই|বোন|পুত্র|ছেলে|কন্যা|মেয়ে|সন্তান|স্ত্রী|স্বামী|পরিবার|বংশ|পূর্বপুরুষ|আত্মীয়|মা-বাবা|পিতা-মাতা|সন্তানাদি)/,
+  body: /(হৃদয়|অন্তর|মন|চোখ|দৃষ্টি|কান|মুখ|হাত|পা|মাথা|রক্ত|মাংস|হাড়|চেহারা|মুখমণ্ডল|বুক|জিহ্বা|গলা|পৃষ্ঠ|পিঠ|ত্বক|চামড়া|আত্মা|নফস)/,
+  peopleGroups: /(মানুষ|মানব|লোক|জাতি|গোত্র|সম্প্রদায়|দল|বন্ধু|সঙ্গী|শত্রু|প্রতিবেশী|রাজা|শাসক|দাস|গোলাম|বান্দা|নারী|পুরুষ|শিশু|কিশোর|বালক|যুবক|বৃদ্ধ)/,
+  divineTitles: /(আল্লাহ|প্রভু|রব|ইলাহ|উপাস্য|সৃষ্টিকর্তা|মালিক|অধিপতি|করুণাময়|দয়ালু|সর্বজ্ঞানী|সর্বশক্তিমান|প্রজ্ঞাময়|ক্ষমাশীল|সর্বশ্রোতা|সর্বদ্রষ্টা|পরাক্রমশালী|প্রশংসিত)/,
+  akhirah: /(জান্নাত|বেহেশত|জাহান্নাম|দোজখ|আগুন|শাস্তি|আযাব|পুরস্কার|প্রতিদান|প্রতিফল|কিয়ামত|বিচার|হিসাব|পরকাল|আখিরাত|অনন্ত|চিরস্থায়ী|ক্ষমা|রহমত|অনুগ্রহ|মুক্তি|সাফল্য|ক্ষতি|ধ্বংস)/,
+  revelationWorship: /(কিতাব|বই|গ্রন্থ|আয়াত|নিদর্শন|কুরআন|তাওরাত|ইঞ্জিল|ওহী|নামাজ|সালাত|যাকাত|রোজা|সিয়াম|হজ|ইবাদত|দোয়া|সিজদা|রুকু|তাসবীহ|কুরবানী|তাওবা|ঈমান|বিশ্বাস|কুফর|শিরক|মুনাফিক|কাফের|মুমিন|মুসলিম|নবী|রাসূল|ফেরেশতা|শয়তান|জিন)/,
+  cosmosSky: /(আকাশ|আসমান|পৃথিবী|যমীন|সূর্য|চাঁদ|চন্দ্র|নক্ষত্র|তারা|আলো|নূর|অন্ধকার|ছায়া|মেঘ|বাতাস|ঝড়|বজ্র|বিদ্যুৎ|পূর্ব|পশ্চিম)/,
+  earthNatureFood: /(পানি|জল|বৃষ্টি|নদী|সাগর|সমুদ্র|ঝর্ণা|কূপ|মাটি|ধূলো|পাথর|পাহাড়|পর্বত|গাছ|বৃক্ষ|পাতা|ফল|খেজুর|আঙ্গুর|জয়তুন|ডালিম|শস্য|বীজ|খাবার|খাদ্য|মধু|দুধ|বাগান|ক্ষেত)/,
+  animals: /(প্রাণী|পশু|উট|গরু|গাভী|ছাগল|ভেড়া|ঘোড়া|গাধা|কুকুর|পাখি|মাছ|পিঁপড়া|মৌমাছি|মশা|মাকড়সা|সাপ)/,
+  timeDuration: /(দিন|রাত|মাস|বছর|সময়|কাল|ক্ষণ|মুহূর্ত|সকাল|ভোর|সন্ধ্যা|দুপুর|চিরকাল|অতীত|ভবিষ্যৎ|আজ|আগামীকাল|গতকাল|প্রথম|শেষ)/,
+  numbersQty: /(এক|দুই|তিন|চার|পাঁচ|ছয়|সাত|আট|নয়|দশ|বারো|চল্লিশ|শত|হাজার|অল্প|কম|বেশি|অধিক|কিছু|সব|প্রত্যেক|সকল|অর্ধেক|পূর্ণ)/,
+  lawWealth: /(সত্য|মিথ্যা|ন্যায়|অন্যায়|জুলুম|অত্যাচার|পাপ|গুণাহ|অপরাধ|হালাল|বৈধ|হারাম|নিষিদ্ধ|আদেশ|হুকুম|আইন|বিধান|সাক্ষ্য|প্রতিশ্রুতি|শপথ|অঙ্গীকার|সম্পদ|ধন|রিজিক|জীবিকা|দান|সুদ|ব্যবসা|ঋণ|মাল)/,
+  verbSpeech: /(বলা|ডাকা|আহ্বান|জিজ্ঞাসা|উত্তর|জবাব|সাক্ষ্য|শপথ|ঘোষণা|প্রচার|পড়া|তিলাওয়াত|উল্লেখ|প্রশংসা|তাসবীহ|নিন্দা|অভিশাপ|দোয়া)/,
+  verbCognition: /(জানা|বোঝা|চিন্তা|গবেষণা|স্মরণ|ভুলে|সন্দেহ|বিশ্বাস|ধারণা|লক্ষ্য|দেখা|শোনা|পর্যবেক্ষণ|শেখা|শেখানো)/,
+  verbEmotion: /(ভালোবাসা|পছন্দ|অপছন্দ|ঘৃণা|ভয়|রাগ|ক্রোধ|সন্তুষ্ট|অসন্তুষ্ট|দুঃখ|আনন্দ|ধৈর্য|কৃতজ্ঞতা|শুকরিয়া|অহংকার|হিংসা|লজ্জা|নিরাশ|আশা|কামনা|ইচ্ছা)/,
+  verbMotion: /(যাওয়া|আসা|প্রবেশ|বের হওয়া|ফিরে|প্রত্যাবর্তন|পলায়ন|দৌড়া|চলা|ভ্রমণ|আরোহণ|অবতরণ|নাজিল|পাঠানো|প্রেরণ|পৌঁছা|অনুসরণ|অগ্রসর|পিছানো)/,
+  verbPower: /(সৃষ্টি|বানানো|তৈরি|ধ্বংস|বিনাশ|মৃত্যু|জীবিত|উত্থিত|সংগ্রহ|একত্রিত|বিভক্ত|বিচ্ছিন্ন|পরিবর্তন|বৃদ্ধি|কমানো|রক্ষা|সাহায্য|প্রতিশোধ|বিচার|মীমাংসা)/,
+  verbExchange: /(দেওয়া|নেওয়া|গ্রহণ|কবুল|দান|ব্যয়|খরচ|ক্রয়|বিক্রয়|বিনিময়|অর্জন|কামাই|লাভ|হারানো|পাওয়া|খাওয়া|পান করা|ধারণ|ত্যাগ)/,
+};
+
+function cleanMeaningText(raw) {
+  return String(raw || '')
+    .replace(/&#8220;|&#8221;|&ldquo;|&rdquo;|&#8216;|&#8217;|&rsquo;/gi, '')
+    .replace(/[“”"]/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[,،]+\s*$/, '')
+    .trim();
+}
+
+function getWordMeaning(word) {
+  const m = cleanMeaningText(word?.meaning);
+  if (m) return m;
+  return cleanMeaningText(word?.frequency_bn);
+}
+
+function splitMeaningTokens(meaning) {
+  return cleanMeaningText(meaning)
+    .split(/[,।\/;\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function hasMeaningConflict(meaningA, meaningB) {
+  const normA = cleanMeaningText(meaningA);
+  const normB = cleanMeaningText(meaningB);
+  if (!normA || !normB || normA === normB) return true;
+  const tokensA = new Set(splitMeaningTokens(normA));
+  return splitMeaningTokens(normB).some((t) => tokensA.has(t));
+}
+
+function bengaliBigramDice(a, b) {
+  const sa = a.replace(/\s+/g, '');
+  const sb = b.replace(/\s+/g, '');
+  if (sa.length < 2 || sb.length < 2) return 0;
+  const bgA = new Set();
+  for (let i = 0; i < sa.length - 1; i++) bgA.add(sa.slice(i, i + 2));
+  let hits = 0;
+  const totalB = sb.length - 1;
+  for (let i = 0; i < totalB; i++) {
+    if (bgA.has(sb.slice(i, i + 2))) hits++;
+  }
+  return (2 * hits) / (bgA.size + totalB);
+}
+
+function getWordSemanticProfile(w) {
+  const m = getWordMeaning(w);
+  const tokens = splitMeaningTokens(m);
+  const first = tokens[0] || m;
+  const isVerb = w.type === 'verb';
+  const domains = Object.keys(QUIZ_MICRO_DOMAINS).filter((k) => QUIZ_MICRO_DOMAINS[k].test(m));
+  const roots = new Set((w.root || '').split(/\s+/).filter(Boolean));
+  return {
+    meaning: m,
+    isVerb,
+    clauses: tokens.length,
+    len: m.length,
+    isKora: isVerb && /করা$/.test(first),
+    isHowa: isVerb && /(হওয়া|হওয়া)$/.test(first),
+    isProper: !isVerb && tokens.some((t) => QUIZ_PROPER_NAME_RE.test(t)),
+    isPersonalPronoun: !isVerb && tokens.some((t) => QUIZ_PERSONAL_PRONOUN_RE.test(t)),
+    isDemonstrative: !isVerb && tokens.some((t) => QUIZ_DEMONSTRATIVE_RE.test(t)),
+    isInterrogative: !isVerb && tokens.some((t) => QUIZ_INTERROGATIVE_RE.test(t)),
+    isParticle: !isVerb && QUIZ_PARTICLE_RE.test(first),
+    isAttr: !isVerb && tokens.some((t) => QUIZ_ATTR_RE.test(t)),
+    domains,
+    roots,
+    freq: Number(w.frequency) || 0,
+  };
+}
+
 function getSmartDistractors(correctWord, allWords, count = 3) {
-  const candidatePool = allWords.filter(
-    (w) => w.id !== correctWord.id && w.meaning !== correctWord.meaning
-  );
+  const correctMeaning = getWordMeaning(correctWord);
+  const cp = getWordSemanticProfile(correctWord);
+  const scored = [];
 
-  const sameTypeCandidates = candidatePool.filter((w) => w.type === correctWord.type);
-  const sourcePool = sameTypeCandidates.length >= count ? sameTypeCandidates : candidatePool;
+  for (const w of allWords) {
+    if (w.id === correctWord.id) continue;
+    const wm = getWordMeaning(w);
+    if (!wm || hasMeaningConflict(correctMeaning, wm)) continue;
 
-  const shuffledCandidates = fisherYatesShuffle(sourcePool);
-  return shuffledCandidates.slice(0, count).map((w) => w.meaning);
+    const wp = getWordSemanticProfile(w);
+    let score = 0;
+
+    // 1. Strict grammatical & functional micro-bucket parity
+    if (wp.isVerb === cp.isVerb) score += 110;
+    else score -= 40;
+
+    if (cp.isProper && wp.isProper) score += 150;
+    else if (cp.isProper !== wp.isProper) score -= 70;
+
+    if (cp.isPersonalPronoun && wp.isPersonalPronoun) score += 160;
+    else if (cp.isPersonalPronoun !== wp.isPersonalPronoun) score -= 65;
+
+    if (cp.isDemonstrative && wp.isDemonstrative) score += 145;
+    else if (cp.isDemonstrative !== wp.isDemonstrative) score -= 50;
+
+    if (cp.isInterrogative && wp.isInterrogative) score += 140;
+    else if (cp.isInterrogative !== wp.isInterrogative) score -= 45;
+
+    if (cp.isParticle && wp.isParticle) score += 130;
+    else if (cp.isParticle !== wp.isParticle) score -= 55;
+
+    if (cp.isAttr && wp.isAttr) score += 65;
+
+    if (cp.isVerb && wp.isVerb) {
+      if (cp.isKora === wp.isKora && cp.isHowa === wp.isHowa) score += 50;
+      if (correctWord.category_code && correctWord.category_code === w.category_code) score += 28;
+    }
+
+    // 2. Tight micro-semantic domain overlap + theme match
+    const sharedDomains = cp.domains.filter((d) => wp.domains.includes(d)).length;
+    score += sharedDomains * 75;
+    if (correctWord.theme === w.theme) {
+      score += correctWord.theme === 'অন্যান্য' ? 10 : 28;
+    }
+
+    // 3. Bengali character-bigram similarity (catches closely related words/stems)
+    score += Math.round(bengaliBigramDice(correctMeaning, wm) * 45);
+
+    // 4. Visual format & length parity (prevents length giveaways)
+    if ((cp.clauses > 1) === (wp.clauses > 1)) score += 26;
+    if (cp.clauses === wp.clauses) score += 12;
+    score += Math.max(0, 22 - Math.abs(cp.len - wp.len));
+
+    // 5. Arabic root letter overlap & Quranic frequency proximity
+    let sharedRoots = 0;
+    for (const r of cp.roots) {
+      if (wp.roots.has(r)) sharedRoots++;
+    }
+    score += sharedRoots * 16;
+
+    const freqDiff = Math.abs(Math.log10(cp.freq + 1) - Math.log10(wp.freq + 1));
+    score += Math.max(0, 10 - freqDiff * 4);
+
+    // 6. Small tie-breaking jitter so replay stays within the hardest top tier
+    score += Math.random() * 5;
+
+    scored.push({ meaning: wm, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+
+  // Collect up to top 8 distinct non-conflicting candidates, then shuffle among them
+  const topCandidates = [];
+  for (const item of scored) {
+    if (topCandidates.every((existing) => !hasMeaningConflict(existing, item.meaning))) {
+      topCandidates.push(item.meaning);
+      if (topCandidates.length === 8) break;
+    }
+  }
+
+  // Pick from the top 5 closest candidates first to guarantee maximum difficulty with slight variety
+  const hardPool = fisherYatesShuffle(topCandidates.slice(0, Math.min(5, topCandidates.length)));
+  const picked = hardPool.slice(0, count);
+
+  if (picked.length < count) {
+    for (const m of topCandidates) {
+      if (!picked.includes(m)) {
+        picked.push(m);
+        if (picked.length === count) break;
+      }
+    }
+  }
+
+  // Defensive fallback
+  if (picked.length < count) {
+    for (const item of scored) {
+      if (!picked.includes(item.meaning)) {
+        picked.push(item.meaning);
+        if (picked.length === count) break;
+      }
+    }
+  }
+
+  return picked;
+}
+
+function buildQuizQuestions(selectedWords) {
+  return selectedWords.map((word) => {
+    const correctMeaning = getWordMeaning(word);
+    const distractors = getSmartDistractors(word, state.words, 3);
+    const optionsRaw = [
+      { text: correctMeaning, isCorrect: true },
+      { text: distractors[0] || 'অন্যান্য', isCorrect: false },
+      { text: distractors[1] || 'জানা', isCorrect: false },
+      { text: distractors[2] || 'বলা', isCorrect: false },
+    ];
+    return {
+      word,
+      options: fisherYatesShuffle(optionsRaw),
+      answered: false,
+      selectedAnswer: null,
+      isCorrect: false,
+    };
+  });
 }
 
 function clearQuizTimer() {
@@ -1008,6 +1221,7 @@ function startQuiz() {
     pool = [...state.words];
   }
 
+  pool = pool.filter((w) => getWordMeaning(w).length > 0);
   const shuffledPool = fisherYatesShuffle(pool);
 
   const numQuestions = countVal === 'all'
@@ -1015,24 +1229,7 @@ function startQuiz() {
     : Math.min(parseInt(countVal, 10), shuffledPool.length);
 
   const selectedWords = shuffledPool.slice(0, numQuestions);
-
-  const questions = selectedWords.map((word) => {
-    const distractors = getSmartDistractors(word, state.words, 3);
-    const optionsRaw = [
-      { text: word.meaning, isCorrect: true },
-      { text: distractors[0] || 'অন্যান্য', isCorrect: false },
-      { text: distractors[1] || 'জানা', isCorrect: false },
-      { text: distractors[2] || 'বলা', isCorrect: false },
-    ];
-    const options = fisherYatesShuffle(optionsRaw);
-    return {
-      word,
-      options,
-      answered: false,
-      selectedAnswer: null,
-      isCorrect: false,
-    };
-  });
+  const questions = buildQuizQuestions(selectedWords);
 
   state.quiz = {
     active: true,
@@ -1178,10 +1375,11 @@ function handleQuizAnswer(selectedOptionIndex) {
   } else {
     soundFX.wrong();
     state.quiz.wrongCount++;
+    const correctMeaning = getWordMeaning(q.word);
     state.quiz.mistakes.push({
       word: q.word,
       selectedAnswer: selectedOpt.text,
-      correctAnswer: q.word.meaning,
+      correctAnswer: correctMeaning,
     });
 
     clickedBtn.classList.add('opt-wrong');
@@ -1206,7 +1404,7 @@ function handleQuizAnswer(selectedOptionIndex) {
     });
 
     if (feedbackBanner) {
-      feedbackBanner.innerHTML = `<span class="text-rose-400">✗ ভুল হয়েছে! সঠিক উত্তর: <strong class="text-emerald-300 font-bold">${q.word.meaning}</strong></span>`;
+      feedbackBanner.innerHTML = `<span class="text-rose-400">✗ ভুল হয়েছে! সঠিক উত্তর: <strong class="text-emerald-300 font-bold">${correctMeaning}</strong></span>`;
       feedbackBanner.className = 'p-3.5 rounded-xl border border-rose-500/40 bg-rose-950/40 text-center font-bengali text-sm font-semibold text-rose-300';
       feedbackBanner.classList.remove('hidden');
     }
@@ -1388,23 +1586,7 @@ function startMistakesQuiz() {
 
   const mistakeWords = state.quiz.mistakes.map((m) => m.word);
   const shuffled = fisherYatesShuffle(mistakeWords);
-
-  const questions = shuffled.map((word) => {
-    const distractors = getSmartDistractors(word, state.words, 3);
-    const optionsRaw = [
-      { text: word.meaning, isCorrect: true },
-      { text: distractors[0] || 'অন্যান্য', isCorrect: false },
-      { text: distractors[1] || 'জানা', isCorrect: false },
-      { text: distractors[2] || 'বলা', isCorrect: false },
-    ];
-    return {
-      word,
-      options: fisherYatesShuffle(optionsRaw),
-      answered: false,
-      selectedAnswer: null,
-      isCorrect: false,
-    };
-  });
+  const questions = buildQuizQuestions(shuffled);
 
   state.quiz = {
     active: true,

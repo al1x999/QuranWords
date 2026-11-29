@@ -58,6 +58,8 @@ const state = {
     answered: false,
     autoAdvanceTimer: null,
   },
+  // Hide/Show all word meanings toggle
+  hideMeanings: false,
   // Flashcard session
   flashcard: {
     filter: 'all',
@@ -532,7 +534,7 @@ function renderDailyHistorySection() {
 
     // Arabic preview chips (first 6 words)
     const previewChips = wordsForDate.slice(0, 6).map((w) => `
-      <span class="arabic-font text-base px-2 py-0.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-emerald-300 font-medium cursor-pointer transition-all select-none" onclick="window.speakArabic('${w.word}')" title="${w.word}: ${w.meaning}">
+      <span class="arabic-font text-base px-2 py-0.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-emerald-300 font-medium cursor-pointer transition-all select-none" onclick="window.speakArabic('${w.word}')" title="${state.hideMeanings ? w.word : `${w.word}: ${w.meaning}`}">
         ${w.word}
       </span>
     `).join('');
@@ -561,16 +563,11 @@ function renderDailyHistorySection() {
           </div>
         </div>
 
-        <!-- 3 Instant Action Buttons -->
+        <!-- Instant Action Buttons -->
         <div class="pt-3 border-t border-white/10 space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <button class="btn-date-quiz py-2 px-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-xs font-bengali transition-all shadow-md flex items-center justify-center gap-1.5" data-date="${dateStr}">
-              <span>🎯 কুইজ রিভিশন</span>
-            </button>
-            <button class="btn-date-flashcards py-2 px-3 rounded-xl bg-cyan-600/90 hover:bg-cyan-500 text-white font-bold text-xs font-bengali transition-all shadow-md flex items-center justify-center gap-1.5" data-date="${dateStr}">
-              <span>🃏 ফ্ল্যাশকার্ড</span>
-            </button>
-          </div>
+          <button class="btn-date-quiz w-full py-2 px-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-xs font-bengali transition-all shadow-md flex items-center justify-center gap-1.5" data-date="${dateStr}">
+            <span>🎯 কুইজ রিভিশন</span>
+          </button>
           <button class="btn-date-explore w-full py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs font-bengali transition-all flex items-center justify-center gap-1" data-date="${dateStr}">
             <span>📖 এই দিনের সব শব্দ দেখুন (${toBengaliNum(count)})</span>
           </button>
@@ -862,8 +859,8 @@ function renderWordExplorer() {
           </div>
 
           <!-- Meaning -->
-          <div class="text-center py-2 border-t border-b border-white/5 my-2">
-            <div class="text-base font-bold text-white font-bengali">${w.meaning}</div>
+          <div class="word-meaning-box text-center py-2 border-t border-b border-white/5 my-2">
+            <div class="word-meaning-text text-base font-bold text-white font-bengali">${w.meaning}</div>
           </div>
 
           <!-- Extra details pills -->
@@ -1747,6 +1744,51 @@ function setupEventListeners() {
       }
     });
   });
+
+  // One-click Hide/Unhide All Word Meanings
+  function applyMeaningsVisibility() {
+    document.body.classList.toggle('meanings-hidden', state.hideMeanings);
+
+    const pairs = [
+      {
+        btn: document.getElementById('btn-toggle-meanings'),
+        eye: document.getElementById('meaning-icon-eye'),
+        eyeOff: document.getElementById('meaning-icon-eye-off'),
+        label: document.getElementById('meaning-toggle-label'),
+      },
+      {
+        btn: document.getElementById('explorer-toggle-meanings'),
+        eye: document.getElementById('explorer-meaning-icon-eye'),
+        eyeOff: document.getElementById('explorer-meaning-icon-eye-off'),
+        label: document.getElementById('explorer-meaning-toggle-label'),
+      },
+    ];
+
+    pairs.forEach(({ btn, eye, eyeOff, label }) => {
+      if (!btn) return;
+      btn.classList.toggle('is-hidden-mode', state.hideMeanings);
+      if (eye) eye.classList.toggle('hidden', state.hideMeanings);
+      if (eyeOff) eyeOff.classList.toggle('hidden', !state.hideMeanings);
+      if (label) label.textContent = state.hideMeanings ? 'অর্থ দেখান' : 'অর্থ লুকান';
+    });
+  }
+
+  function toggleMeaningsVisibility() {
+    soundFX.tap();
+    state.hideMeanings = !state.hideMeanings;
+    try { localStorage.setItem('al1_hide_meanings', String(state.hideMeanings)); } catch (e) {}
+    applyMeaningsVisibility();
+    renderDailyHistorySection();
+    showToast(state.hideMeanings ? 'সব শব্দের অর্থ লুকানো হয়েছে' : 'সব শব্দের অর্থ দেখানো হয়েছে');
+  }
+
+  try {
+    state.hideMeanings = localStorage.getItem('al1_hide_meanings') === 'true';
+  } catch (e) {}
+  applyMeaningsVisibility();
+
+  document.getElementById('btn-toggle-meanings')?.addEventListener('click', toggleMeaningsVisibility);
+  document.getElementById('explorer-toggle-meanings')?.addEventListener('click', toggleMeaningsVisibility);
 
   // Sound FX Toggle Button
   document.getElementById('btn-toggle-sound')?.addEventListener('click', () => {

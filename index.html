@@ -58,14 +58,6 @@
           <span class="font-bengali nav-label">ইন্টারেক্টিভ কুইজ (MCQ)</span>
         </button>
 
-        <button class="nav-tab" data-tab="flashcards">
-          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="16" height="14" x="2" y="6" rx="2"/>
-            <path d="M22 14V4a2 2 0 0 0-2-2H8"/>
-          </svg>
-          <span class="font-bengali nav-label">৩ডি ফ্ল্যাশকার্ড</span>
-        </button>
-
         <button class="nav-tab" data-tab="settings">
           <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
@@ -137,6 +129,20 @@
             <span class="text-[#9CA3AF] font-bengali hidden md:inline">আজকের অগ্রগতি:</span>
             <span id="header-today-stat" class="font-semibold text-[#818CF8] tabular-nums">0 / 10</span>
           </div>
+
+          <button id="btn-toggle-meanings" class="btn-ghost" title="সব শব্দের অর্থ ১ ক্লিকে লুকান বা দেখান">
+            <svg id="meaning-icon-eye" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg id="meaning-icon-eye-off" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+              <line x1="2" x2="22" y1="2" y2="22"/>
+            </svg>
+            <span id="meaning-toggle-label" class="font-bengali">অর্থ লুকান</span>
+          </button>
 
           <button id="btn-toggle-sound" class="btn-ghost" title="সাউন্ড ইফেক্ট অন/অফ">
             <span id="sound-icon" class="text-xs leading-none">🔊</span>
@@ -325,7 +331,7 @@
           </div>
 
           <!-- Quick Action Bento Cards -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Action 1: Quiz -->
             <div class="surface-card action-bento p-5 flex flex-col justify-between">
               <div>
@@ -346,27 +352,7 @@
               </button>
             </div>
 
-            <!-- Action 2: 3D Flashcards -->
-            <div class="surface-card action-bento p-5 flex flex-col justify-between">
-              <div>
-                <div class="kpi-icon kpi-indigo w-10 h-10 mb-4">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="16" height="14" x="2" y="6" rx="2"/>
-                    <path d="M22 14V4a2 2 0 0 0-2-2H8"/>
-                  </svg>
-                </div>
-                <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">৩ডি ফ্ল্যাশকার্ড প্র্যাকটিস</h3>
-                <p class="text-xs text-[#9CA3AF] font-bengali mt-1.5 leading-relaxed">অ্যাক্টিভ রিকল মেথডে আরবি শব্দ দেখে অর্থ মনে করার অনুশীলন করুন।</p>
-              </div>
-              <button class="btn-quick-nav btn-secondary mt-5 w-full justify-center font-bengali" data-nav="flashcards">
-                <span>ফ্ল্যাশকার্ডে অনুশীলন</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-                </svg>
-              </button>
-            </div>
-
-            <!-- Action 3: Explore Words -->
+            <!-- Action 2: Explore Words -->
             <div class="surface-card action-bento p-5 flex flex-col justify-between">
               <div>
                 <div class="kpi-icon kpi-amber w-10 h-10 mb-4">
@@ -462,10 +448,25 @@
             </button>
           </div>
 
-          <!-- Words Count Summary -->
-          <div class="flex items-center justify-between text-xs text-[#9CA3AF] font-bengali px-1">
+          <!-- Words Count Summary & Quick Hide Meanings Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[#9CA3AF] font-bengali px-1">
             <span>প্রদর্শিত হচ্ছে: <strong id="explorer-filtered-count" class="text-[#F3F4F6] font-sans tabular-nums">0</strong> টি শব্দ</span>
-            <span>সর্টিং: কুরআনে পুনরাবৃত্তি (সর্বোচ্চ থেকে সর্বনিম্ন)</span>
+            <div class="flex items-center gap-3">
+              <button id="explorer-toggle-meanings" class="btn-ghost" title="সব শব্দের অর্থ ১ ক্লিকে লুকান বা দেখান">
+                <svg id="explorer-meaning-icon-eye" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg id="explorer-meaning-icon-eye-off" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                  <line x1="2" x2="22" y1="2" y2="22"/>
+                </svg>
+                <span id="explorer-meaning-toggle-label" class="font-bengali">অর্থ লুকান</span>
+              </button>
+              <span class="hidden sm:inline">সর্টিং: কুরআনে পুনরাবৃত্তি (সর্বোচ্চ থেকে সর্বনিম্ন)</span>
+            </div>
           </div>
 
           <!-- Words Grid Container -->
@@ -731,117 +732,7 @@
           </div>
         </section>
 
-        <!-- 4. 3D FLASHCARDS VIEW -->
-        <section id="view-flashcards" class="tab-view hidden space-y-6">
-          <div class="max-w-2xl mx-auto space-y-5">
-            <!-- Flashcard Toolbar -->
-            <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <span class="text-xs text-[#9CA3AF] font-bengali">ফিল্টার:</span>
-                <select id="flashcard-filter-select" class="select-control font-bengali">
-                  <option value="all" class="bg-[#161920]">সব শব্দ</option>
-                  <option value="remaining" class="bg-[#161920]">বাকি আছে</option>
-                  <option value="memorized" class="bg-[#161920]">শুধু মুখস্থ শব্দ</option>
-                  <option value="review" class="bg-[#161920]">রিভিশন দরকার</option>
-                </select>
-              </div>
-
-              <!-- Pronunciation toggle -->
-              <label class="flex items-center gap-2 text-xs text-[#9CA3AF] cursor-pointer select-none font-bengali">
-                <input type="checkbox" id="flashcard-toggle-pronounce" checked class="w-4 h-4 rounded accent-[#6366F1]" />
-                <span>বাংলা উচ্চারণ দেখান</span>
-              </label>
-
-              <!-- Card Counter -->
-              <div class="badge-accent font-mono tabular-nums">
-                কার্ড: <span id="flashcard-current-idx">1</span> / <span id="flashcard-total-count">0</span>
-              </div>
-            </div>
-
-            <!-- 3D Flip Card Container -->
-            <div class="perspective-container h-80 sm:h-96 w-full cursor-pointer select-none" id="flashcard-card-container">
-              <div id="flashcard-inner" class="flashcard-3d-inner w-full h-full relative rounded-2xl">
-                <!-- FRONT FACE -->
-                <div class="flashcard-face flashcard-front absolute inset-0 surface-card p-7 flex flex-col justify-between items-center text-center">
-                  <div class="w-full flex justify-between items-center text-xs text-[#9CA3AF] font-bengali">
-                    <span id="fc-front-theme" class="badge-neutral">দৈনন্দিন কাজ</span>
-                    <span id="fc-front-freq" class="text-amber-400 font-sans tabular-nums">কুরআনে ১৬১৮ বার</span>
-                  </div>
-
-                  <div class="space-y-4 my-auto">
-                    <div id="fc-front-arabic" class="arabic-font text-6xl sm:text-7xl text-[#F3F4F6] font-bold tracking-wide">قَالَ</div>
-                    <div id="fc-front-pronounce" class="text-base text-[#D1D5DB] font-bengali">উচ্চারণ: ক্বলা</div>
-                    <div id="fc-front-root" class="text-xs text-[#9CA3AF] font-bengali">শব্দমূল: ق و ل • ফর্ম: I</div>
-                  </div>
-
-                  <div class="text-xs text-[#9CA3AF] font-bengali flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
-                    </svg>
-                    <span>অর্থ দেখতে কার্ডে ক্লিক করুন অথবা স্পেসবার চাপুন</span>
-                  </div>
-                </div>
-
-                <!-- BACK FACE -->
-                <div class="flashcard-face flashcard-back absolute inset-0 surface-card flashcard-back-surface p-7 flex flex-col justify-between items-center text-center">
-                  <div class="w-full flex justify-between items-center text-xs text-[#9CA3AF] font-bengali">
-                    <span id="fc-back-type" class="badge-accent">ক্রিয়াপদ</span>
-                    <span id="fc-back-serial" class="font-sans text-[#9CA3AF] tabular-nums">নং ১</span>
-                  </div>
-
-                  <div class="space-y-3 my-auto">
-                    <div id="fc-back-arabic-small" class="arabic-font text-3xl text-[#818CF8] font-bold">قَالَ</div>
-                    <div id="fc-back-meaning" class="text-3xl font-bold text-[#F3F4F6] font-bengali">বলা</div>
-                    <div id="fc-back-pronounce" class="text-sm text-[#9CA3AF] font-bengali">উচ্চারণ: ক্বলা</div>
-                    <p id="fc-back-category-desc" class="text-xs text-[#9CA3AF] font-bengali max-w-sm">কুরআনে এই শব্দটি অন্যতম সর্বাধিক ব্যবহৃত শব্দ।</p>
-                  </div>
-
-                  <div class="text-xs text-[#9CA3AF] font-bengali flex items-center gap-1.5">
-                    <span>ঘুরিয়ে সামনে যেতে ক্লিক করুন</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Flashcard Status Toggles -->
-            <div class="flex items-center justify-center gap-3">
-              <button id="fc-btn-toggle-memorized" class="btn-secondary font-bengali">
-                <span>✓ মুখস্থ হয়েছে</span>
-              </button>
-              <button id="fc-btn-toggle-review" class="btn-secondary font-bengali">
-                <span>🔖 আবার পড়ব</span>
-              </button>
-            </div>
-
-            <!-- Flashcard Navigation Dock -->
-            <div class="flex items-center justify-between gap-4 pt-1">
-              <button id="fc-btn-prev" class="btn-ghost font-bengali">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                <span>পূর্ববর্তী</span>
-              </button>
-
-              <div class="flex items-center gap-2">
-                <button id="fc-btn-shuffle" class="btn-ghost px-2.5" title="র্যান্ডমাইজ করুন (Shuffle)">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/>
-                    <path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/>
-                    <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>
-                  </svg>
-                </button>
-                <button id="fc-btn-flip" class="btn-primary font-bengali">
-                  কার্ড উল্টান (Space)
-                </button>
-              </div>
-
-              <button id="fc-btn-next" class="btn-ghost font-bengali">
-                <span>পরবর্তী</span>
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 5. SETTINGS & PERSISTENCE VIEW -->
+        <!-- 4. SETTINGS & PERSISTENCE VIEW -->
         <section id="view-settings" class="tab-view hidden space-y-5">
           <div class="max-w-3xl mx-auto space-y-5">
             <!-- Persistence Status Card -->

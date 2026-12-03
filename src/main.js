@@ -423,31 +423,38 @@ function toggleWordStatus(wordId, targetStatus) {
   if (!state.userProgress.daily_history[today]) {
     state.userProgress.daily_history[today] = [];
   }
-  const dateSet = new Set(state.userProgress.daily_history[today]);
+  const history = state.userProgress.daily_history;
+  const existingDate = Object.keys(history).find(
+    (d) => Array.isArray(history[d]) && history[d].includes(id)
+  );
+  const targetDate = existingDate || today;
+  const dateSet = new Set(history[targetDate] || []);
 
   if (targetStatus === 'memorized') {
     if (memSet.has(id)) {
-      memSet.delete(id);
-      dateSet.delete(id);
       soundFX.tap();
+      return;
     } else {
       memSet.add(id);
       revSet.delete(id);
-      todaySet.add(id);
       dateSet.add(id);
+      if (targetDate === today) {
+        todaySet.add(id);
+      }
       soundFX.correct();
       showToast('শব্দটি "মুখস্থ হয়েছে" মার্ক করা হয়েছে');
     }
   } else if (targetStatus === 'review') {
     if (revSet.has(id)) {
-      revSet.delete(id);
-      dateSet.delete(id);
       soundFX.tap();
+      return;
     } else {
       revSet.add(id);
       memSet.delete(id);
-      todaySet.add(id);
       dateSet.add(id);
+      if (targetDate === today) {
+        todaySet.add(id);
+      }
       soundFX.reviewPing();
       showToast('শব্দটি "আবার পড়ব" লিস্টে যোগ হয়েছে');
     }
@@ -456,7 +463,7 @@ function toggleWordStatus(wordId, targetStatus) {
   state.userProgress.memorized_ids = Array.from(memSet);
   state.userProgress.review_ids = Array.from(revSet);
   state.userProgress.learned_today = Array.from(todaySet);
-  state.userProgress.daily_history[today] = Array.from(dateSet);
+  state.userProgress.daily_history[targetDate] = Array.from(dateSet);
 
   persistUserProgress();
   renderWordExplorer();
@@ -822,10 +829,6 @@ function renderWordExplorer() {
     const isMemorized = memSet.has(w.id);
     const isReview = revSet.has(w.id);
 
-    const typeBadge = w.type === 'verb'
-      ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-bengali font-semibold">ক্রিয়াপদ</span>'
-      : '<span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 text-[11px] font-bengali font-semibold">অক্রিয়াপদ</span>';
-
     const rootBadge = w.root
       ? `<span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[11px] text-slate-300 font-bengali">শব্দমূল: ${w.root}</span>`
       : '';
@@ -841,12 +844,8 @@ function renderWordExplorer() {
     return `
       <div class="${cardClasses}" data-id="${w.id}">
         <div>
-          <!-- Header Badges -->
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              ${typeBadge}
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-400 text-[10px] font-bengali border border-white/5">${w.theme}</span>
-            </div>
+          <!-- Header Sound Button -->
+          <div class="flex items-center justify-end mb-2">
             <button class="btn-sound p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-emerald-400 transition-all text-xs" data-word="${w.word}" title="উচ্চারণ শুনুন">
               🔊
             </button>
@@ -1924,7 +1923,169 @@ function setupEventListeners() {
         updateDateDropdowns();
         updateQuizSourceCounts();
       }
+
+      // Show Auto-Scroll control ONLY on the শব্দকোষ (explorer) tab
+      const autoScrollWrap = document.getElementById('explorer-autoscroll-wrap');
+      if (autoScrollWrap) {
+        if (targetTab === 'explorer') {
+          autoScrollWrap.classList.remove('hidden');
+        } else {
+          autoScrollWrap.classList.add('hidden');
+          document.getElementById('autoscroll-popover')?.classList.add('hidden');
+          if (typeof stopExplorerAutoScroll === 'function') {
+            stopExplorerAutoScroll(false);
+          }
+        }
+      }
     });
+  });
+
+  // Explorer Smooth Auto-Scroll Controller (Only visible in শব্দকোষ tab)
+  const autoScrollState = {
+    active: false,
+    speed: 40, // px per second
+    rafId: null,
+    lastTs: 0,
+    accum: 0,
+  };
+
+  try {
+    const savedSpeed = parseInt(localStorage.getItem('al1_autoscroll_speed'), 10);
+    if (savedSpeed >= 8 && savedSpeed <= 240) {
+      autoScrollState.speed = savedSpeed;
+    }
+  } catch (e) {}
+
+  function updateAutoScrollUI() {
+    const btn = document.getElementById('btn-auto-scroll');
+    const btnLabel = document.getElementById('autoscroll-btn-label');
+    const toggleText = document.getElementById('autoscroll-toggle-text');
+    const statusText = document.getElementById('autoscroll-status-text');
+    const speedLabel = document.getElementById('autoscroll-speed-label');
+    const slider = document.getElementById('autoscroll-speed-slider');
+
+    if (btn) btn.classList.toggle('is-scrolling', autoScrollState.active);
+    if (btnLabel) {
+      btnLabel.textContent = autoScrollState.active
+        ? `চলছে (${toBengaliNum(autoScrollState.speed)})`
+        : 'অটো স্ক্রল';
+    }
+    if (toggleText) toggleText.textContent = autoScrollState.active ? 'থামান' : 'শুরু করুন';
+    if (statusText) {
+      statusText.textContent = autoScrollState.active
+        ? 'স্মুথ স্ক্রল চালু আছে'
+        : 'বন্ধ আছে';
+    }
+    if (speedLabel) speedLabel.textContent = `${toBengaliNum(autoScrollState.speed)} px/s`;
+    if (slider) slider.value = String(autoScrollState.speed);
+
+    document.querySelectorAll('.autoscroll-preset').forEach((p) => {
+      const pSpeed = parseInt(p.dataset.speed, 10);
+      p.classList.toggle('active', pSpeed === autoScrollState.speed);
+    });
+  }
+
+  function stepAutoScroll(ts) {
+    if (!autoScrollState.active) return;
+    if (!autoScrollState.lastTs) autoScrollState.lastTs = ts;
+    const dt = Math.min(0.05, (ts - autoScrollState.lastTs) / 1000);
+    autoScrollState.lastTs = ts;
+
+    autoScrollState.accum += autoScrollState.speed * dt;
+    const stepPx = Math.floor(autoScrollState.accum);
+    if (stepPx >= 1) {
+      autoScrollState.accum -= stepPx;
+      const workspace = document.querySelector('.app-workspace');
+      const isWorkspaceScrollable =
+        workspace && workspace.scrollHeight > workspace.clientHeight + 2 &&
+        getComputedStyle(workspace).overflowY !== 'visible';
+
+      if (isWorkspaceScrollable) {
+        const prevTop = workspace.scrollTop;
+        workspace.scrollTop += stepPx;
+        if (workspace.scrollTop === prevTop && workspace.scrollTop + workspace.clientHeight >= workspace.scrollHeight - 2) {
+          stopExplorerAutoScroll(true);
+          return;
+        }
+      } else {
+        const prevY = window.scrollY;
+        window.scrollBy(0, stepPx);
+        if (window.scrollY === prevY && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+          stopExplorerAutoScroll(true);
+          return;
+        }
+      }
+    }
+
+    autoScrollState.rafId = requestAnimationFrame(stepAutoScroll);
+  }
+
+  function startExplorerAutoScroll() {
+    if (autoScrollState.active) return;
+    autoScrollState.active = true;
+    autoScrollState.lastTs = 0;
+    autoScrollState.accum = 0;
+    updateAutoScrollUI();
+    autoScrollState.rafId = requestAnimationFrame(stepAutoScroll);
+  }
+
+  function stopExplorerAutoScroll(notifyEnd = false) {
+    if (autoScrollState.rafId) {
+      cancelAnimationFrame(autoScrollState.rafId);
+      autoScrollState.rafId = null;
+    }
+    const wasActive = autoScrollState.active;
+    autoScrollState.active = false;
+    autoScrollState.lastTs = 0;
+    autoScrollState.accum = 0;
+    updateAutoScrollUI();
+    if (notifyEnd && wasActive) {
+      showToast('অটো স্ক্রল শেষ হয়েছে');
+    }
+  }
+
+  updateAutoScrollUI();
+
+  document.getElementById('btn-auto-scroll')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    soundFX.tap();
+    document.getElementById('autoscroll-popover')?.classList.toggle('hidden');
+  });
+
+  document.getElementById('btn-autoscroll-toggle')?.addEventListener('click', () => {
+    soundFX.tap();
+    if (autoScrollState.active) {
+      stopExplorerAutoScroll(false);
+    } else {
+      startExplorerAutoScroll();
+    }
+  });
+
+  document.getElementById('autoscroll-speed-slider')?.addEventListener('input', (e) => {
+    autoScrollState.speed = parseInt(e.target.value, 10) || 40;
+    try { localStorage.setItem('al1_autoscroll_speed', String(autoScrollState.speed)); } catch (err) {}
+    updateAutoScrollUI();
+  });
+
+  document.querySelectorAll('.autoscroll-preset').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      soundFX.tap();
+      const sp = parseInt(e.currentTarget.dataset.speed, 10) || 40;
+      autoScrollState.speed = sp;
+      try { localStorage.setItem('al1_autoscroll_speed', String(sp)); } catch (err) {}
+      updateAutoScrollUI();
+      if (!autoScrollState.active) {
+        startExplorerAutoScroll();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('explorer-autoscroll-wrap');
+    const pop = document.getElementById('autoscroll-popover');
+    if (wrap && pop && !pop.classList.contains('hidden') && !wrap.contains(e.target)) {
+      pop.classList.add('hidden');
+    }
   });
 
   // One-click Hide/Unhide All Word Meanings

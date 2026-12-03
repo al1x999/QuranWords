@@ -130,6 +130,54 @@
             <span id="header-today-stat" class="font-semibold text-[#818CF8] tabular-nums">0 / 10</span>
           </div>
 
+          <!-- Auto-Scroll Control (Only visible in শব্দকোষ / Explorer tab) -->
+          <div id="explorer-autoscroll-wrap" class="relative hidden">
+            <button id="btn-auto-scroll" class="btn-ghost" title="হ্যান্ডস-ফ্রি অটো স্ক্রল ও স্পিড কন্ট্রোল">
+              <svg id="autoscroll-icon-play" class="w-3.5 h-3.5 text-[#A78BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+              </svg>
+              <span id="autoscroll-btn-label" class="font-bengali">অটো স্ক্রল</span>
+            </button>
+
+            <!-- Speed & Control Popover -->
+            <div id="autoscroll-popover" class="hidden autoscroll-popover">
+              <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+                <div class="flex items-center gap-2">
+                  <span class="kpi-icon kpi-indigo w-7 h-7">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="text-xs font-semibold text-[#F3F4F6] font-bengali">স্মুথ অটো স্ক্রল</div>
+                    <div id="autoscroll-status-text" class="text-[11px] text-[#9CA3AF] font-bengali">বন্ধ আছে</div>
+                  </div>
+                </div>
+                <button id="btn-autoscroll-toggle" class="btn-primary-xs font-bengali">
+                  <span id="autoscroll-toggle-text">শুরু করুন</span>
+                </button>
+              </div>
+
+              <!-- Speed Slider -->
+              <div class="space-y-2 pt-3">
+                <div class="flex items-center justify-between text-xs font-bengali">
+                  <span class="text-[#9CA3AF]">স্ক্রল গতি:</span>
+                  <span id="autoscroll-speed-label" class="text-[#C4B5FD] font-semibold font-sans tabular-nums">৪০ px/s</span>
+                </div>
+                <input type="range" id="autoscroll-speed-slider" min="8" max="240" step="2" value="40" class="autoscroll-slider w-full" />
+              </div>
+
+              <!-- Quick Speed Presets -->
+              <div class="grid grid-cols-5 gap-1.5 pt-3">
+                <button class="autoscroll-preset font-bengali" data-speed="16">অতি ধীর</button>
+                <button class="autoscroll-preset active font-bengali" data-speed="40">ধীর</button>
+                <button class="autoscroll-preset font-bengali" data-speed="75">মাঝারি</button>
+                <button class="autoscroll-preset font-bengali" data-speed="125">দ্রুত</button>
+                <button class="autoscroll-preset font-bengali" data-speed="190">অতি দ্রুত</button>
+              </div>
+            </div>
+          </div>
+
           <button id="btn-toggle-meanings" class="btn-ghost" title="সব শব্দের অর্থ ১ ক্লিকে লুকান বা দেখান">
             <svg id="meaning-icon-eye" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
@@ -156,8 +204,33 @@
         <!-- 1. DASHBOARD VIEW -->
         <section id="view-dashboard" class="tab-view active space-y-6">
           <!-- Hero Daily Goal & Progress Bento Card -->
-          <div class="surface-card hero-card p-6 space-y-6">
-            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="surface-card hero-card p-6 space-y-6 relative overflow-hidden">
+            <!-- Subtle Glowing Crescent Moon & Mosque Dome Silhouette -->
+            <svg class="hero-artwork pointer-events-none select-none" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="heroMoonGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="heroDomeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.04"/>
+                </linearGradient>
+              </defs>
+              <!-- Soft ambient moon halo -->
+              <circle cx="320" cy="58" r="54" fill="url(#heroMoonGlow)"/>
+              <!-- Crescent moon -->
+              <path d="M328 32a24 24 0 1 0 21.5 34.6A19 19 0 0 1 328 32Z" fill="#C4B5FD" fill-opacity="0.35" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1.2"/>
+              <!-- Stars -->
+              <circle cx="272" cy="44" r="1.5" fill="#C4B5FD" fill-opacity="0.45"/>
+              <circle cx="368" cy="40" r="1.2" fill="#A5B4FC" fill-opacity="0.4"/>
+              <circle cx="290" cy="78" r="1" fill="#DDD6FE" fill-opacity="0.35"/>
+              <!-- Mosque dome & minarets silhouette -->
+              <path d="M190 220V165h20v-42l5-14 5 14v42h24v-18c0-26 22-46 46-52l4-10 4 10c24 6 46 26 46 52v18h24v-48l5-14 5 14v48h18v55H190Z" fill="url(#heroDomeGrad)" stroke="#8B5CF6" stroke-opacity="0.25" stroke-width="1.2"/>
+              <path d="M262 220v-26a14 14 0 0 1 28 0v26h-28Z" fill="#090D16" fill-opacity="0.35"/>
+            </svg>
+
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
               <div class="space-y-2.5 max-w-2xl">
                 <div class="flex items-center gap-2.5 flex-wrap">
                   <span class="badge-accent font-bengali">
@@ -379,10 +452,10 @@
           <!-- Search & Filter Command Bar -->
           <div class="surface-card p-5 space-y-4">
             <!-- Top Row: Search & Status Segmented Tabs -->
-            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
+            <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3.5">
               <!-- Search Bar -->
-              <div class="relative flex-1">
-                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <div class="relative flex-1 min-w-0">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A5B4FC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
                 <input type="text" id="explorer-search-input" placeholder="আরবি শব্দ, বাংলা অর্থ, উচ্চারণ বা শব্দমূল দিয়ে খুঁজুন..." class="input-search font-bengali" />
@@ -390,7 +463,7 @@
               </div>
 
               <!-- Status Tabs -->
-              <div class="segmented-group overflow-x-auto scrollbar-none">
+              <div class="segmented-group shrink-0 overflow-x-auto scrollbar-none">
                 <button class="status-filter-btn active" data-status="all">সব শব্দ (<span id="count-all" class="tabular-nums">0</span>)</button>
                 <button class="status-filter-btn" data-status="remaining">বাকি আছে (<span id="count-remaining" class="tabular-nums">0</span>)</button>
                 <button class="status-filter-btn" data-status="memorized">মুখস্থ হয়েছে (<span id="count-memorized" class="tabular-nums">0</span>)</button>
@@ -398,38 +471,31 @@
               </div>
             </div>
 
-            <!-- Bottom Row: Thematic Categories & Word Type Filters -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/[0.08]">
-              <!-- Thematic Chips -->
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs text-[#9CA3AF] font-bengali mr-1">থিম:</span>
-                <button class="theme-chip active" data-theme="all">সব ক্যাটাগরি</button>
-                <button class="theme-chip" data-theme="দৈনন্দিন কাজ">দৈনন্দিন কাজ</button>
-                <button class="theme-chip" data-theme="বিশ্বাস ও ইবাদত">বিশ্বাস ও ইবাদত</button>
-                <button class="theme-chip" data-theme="সৃষ্টি ও প্রকৃতি">সৃষ্টি ও প্রকৃতি</button>
-                <button class="theme-chip" data-theme="মানুষ ও সম্পর্ক">মানুষ ও সম্পর্ক</button>
-                <button class="theme-chip" data-theme="অব্যয় ও সর্বনাম">অব্যয় ও সর্বনাম</button>
-                <button class="theme-chip" data-theme="অন্যান্য">অন্যান্য</button>
-              </div>
-
-              <!-- Type Filter Chips & Date Filter -->
+            <!-- Bottom Row: Word Type & Date Filter -->
+            <div class="explorer-filter-row flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-white/[0.08]">
+              <!-- Type Filter Chips -->
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs text-[#9CA3AF] font-bengali mr-1">প্রকার:</span>
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali flex items-center gap-1.5 mr-0.5">
+                  <svg class="w-3.5 h-3.5 text-[#A78BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                  </svg>
+                  <span>প্রকার:</span>
+                </span>
                 <button class="type-chip active" data-type="all">সব (১৫৪৪)</button>
                 <button class="type-chip" data-type="non-verb">অক্রিয়াপদ (১০০৬)</button>
                 <button class="type-chip" data-type="verb">ক্রিয়াপদ (৫০১)</button>
+              </div>
 
-                <!-- Date-wise Filter Dropdown -->
-                <div class="flex items-center gap-1.5 ml-auto bg-[#0F1115] px-2.5 py-1.5 rounded-lg border border-white/[0.08]">
-                  <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
-                    <line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
-                  </svg>
-                  <span class="text-xs text-[#9CA3AF] font-bengali">তারিখ:</span>
-                  <select id="explorer-date-filter" class="bg-transparent text-xs text-[#F3F4F6] font-bengali focus:outline-none cursor-pointer">
-                    <option value="all" class="bg-[#161920] text-[#F3F4F6]">সব তারিখ</option>
-                  </select>
-                </div>
+              <!-- Date-wise Filter Dropdown -->
+              <div class="explorer-date-pill flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-[#A78BFA] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                  <line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+                </svg>
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">তারিখ:</span>
+                <select id="explorer-date-filter" class="bg-transparent text-xs font-semibold text-[#F3F4F6] font-bengali focus:outline-none cursor-pointer pr-1">
+                  <option value="all" class="bg-[#111625] text-[#F3F4F6]">সব তারিখ</option>
+                </select>
               </div>
             </div>
           </div>

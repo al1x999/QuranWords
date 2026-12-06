@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use tauri::Manager;
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct QuranWord {
@@ -483,6 +484,67 @@ mod api {
 
         Ok(true)
     }
+
+    #[tauri::command]
+    pub fn save_amal_data(data: String) -> Result<bool, String> {
+        let dir = get_storage_dir();
+        let amal_path = dir.join("amal_reminders_data.json");
+        atomic_save_file(&amal_path, &data, false)?;
+        Ok(true)
+    }
+
+    #[tauri::command]
+    pub fn load_amal_data() -> Result<String, String> {
+        let dir = get_storage_dir();
+        let amal_path = dir.join("amal_reminders_data.json");
+        if amal_path.exists() {
+            if let Ok(content) = fs::read_to_string(&amal_path) {
+                if serde_json::from_str::<serde_json::Value>(&content).is_ok() {
+                    return Ok(content);
+                }
+            }
+        }
+        Ok(String::new())
+    }
+
+    #[tauri::command]
+    pub fn read_audio_base64(path: String) -> Result<String, String> {
+        let bytes = fs::read(&path).map_err(|e| format!("Failed to read audio file: {}", e))?;
+        let ext = Path::new(&path)
+            .extension()
+            .and_then(|s| s.to_str())
+            .unwrap_or("mp3")
+            .to_lowercase();
+        let mime = match ext.as_str() {
+            "wav" => "audio/wav",
+            "ogg" => "audio/ogg",
+            "m4a" => "audio/mp4",
+            _ => "audio/mpeg",
+        };
+        const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        let mut out = String::with_capacity((bytes.len() + 2) / 3 * 4);
+        for chunk in bytes.chunks(3) {
+            let b0 = chunk[0] as u32;
+            let b1 = if chunk.len() > 1 { chunk[1] as u32 } else { 0 };
+            let b2 = if chunk.len() > 2 { chunk[2] as u32 } else { 0 };
+            let n = (b0 << 16) | (b1 << 8) | b2;
+            out.push(TABLE[((n >> 18) & 63) as usize] as char);
+            out.push(TABLE[((n >> 12) & 63) as usize] as char);
+            out.push(if chunk.len() > 1 { TABLE[((n >> 6) & 63) as usize] as char } else { '=' });
+            out.push(if chunk.len() > 2 { TABLE[(n & 63) as usize] as char } else { '=' });
+        }
+        Ok(format!("data:{};base64,{}", mime, out))
+    }
+
+    #[tauri::command]
+    pub fn focus_main_window(app: tauri::AppHandle) -> Result<bool, String> {
+        if let Some(win) = app.get_webview_window("main") {
+            let _ = win.unminimize();
+            let _ = win.show();
+            let _ = win.set_focus();
+        }
+        Ok(true)
+    }
 }
 
 pub fn run() {
@@ -502,7 +564,11 @@ pub fn run() {
             api::fetch_qarabic_words,
             api::export_user_data,
             api::import_user_data,
-            api::open_data_folder
+            api::open_data_folder,
+            api::save_amal_data,
+            api::load_amal_data,
+            api::read_audio_base64,
+            api::focus_main_window
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

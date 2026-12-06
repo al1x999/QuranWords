@@ -150,6 +150,30 @@ class SoundFX {
       osc.stop(ctx.currentTime + 0.18);
     } catch (e) {}
   }
+
+  // Gentle Islamic reminder chime fallback
+  reminderChime() {
+    try {
+      this.init();
+      const ctx = this.ctx;
+      if (!ctx) return;
+
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
+        gain.gain.linearRampToValueAtTime(0.18, ctx.currentTime + idx * 0.12 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.12);
+        osc.stop(ctx.currentTime + idx * 0.12 + 0.48);
+      });
+    } catch (e) {}
+  }
 }
 
 export const soundFX = new SoundFX();

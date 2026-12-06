@@ -1,5 +1,6 @@
 import { STARTER_WORDS } from './starter_data.js';
 import { soundFX } from './soundfx.js';
+import { createAmalModule } from './amal.js';
 
 // Detect Tauri v2 environment
 const isTauri = !!(window.__TAURI_INTERNALS__ || window.__TAURI__);
@@ -2437,6 +2438,88 @@ function setupEventListeners() {
     const file = e.target.files?.[0];
     if (file) importBackupJSON(file);
   });
+
+  // =========================================================
+  // 8. MODULAR WORKSPACE SWITCHER & AMAL MODULE WIRING
+  // =========================================================
+  let activeWorkspace = 'quran';
+  let activeAmalTab = 'amal-dashboard';
+
+  function switchAmalTab(tabId) {
+    activeAmalTab = tabId;
+    document.querySelectorAll('.amal-nav-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.amalTab === tabId);
+    });
+    document.querySelectorAll('.amal-view').forEach((v) => {
+      const isTarget = v.id === `view-${tabId}`;
+      v.classList.toggle('hidden', !isTarget);
+      v.classList.toggle('active', isTarget);
+    });
+    if (tabId === 'amal-dashboard') amalModule.renderAmalDashboard();
+    if (tabId === 'amal-reminders') amalModule.renderAmalReminders();
+    if (tabId === 'amal-history') amalModule.renderAmalHistory();
+  }
+
+  function switchWorkspace(ws) {
+    activeWorkspace = ws;
+    document.querySelectorAll('.workspace-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.workspace === ws);
+    });
+
+    const quranNav = document.getElementById('sidebar-nav-quran');
+    const amalNav = document.getElementById('sidebar-nav-amal');
+    const autoScrollWrap = document.getElementById('explorer-autoscroll-wrap');
+    const hideMeaningsBtn = document.getElementById('btn-toggle-meanings');
+    const quranMetrics = document.getElementById('topbar-quran-metrics');
+    const headerSyncBtn = document.getElementById('btn-header-sync');
+
+    if (ws === 'amal') {
+      quranNav?.classList.add('hidden');
+      amalNav?.classList.remove('hidden');
+      document.querySelectorAll('.tab-view').forEach((v) => v.classList.add('hidden'));
+      autoScrollWrap?.classList.add('hidden');
+      hideMeaningsBtn?.classList.add('hidden');
+      quranMetrics?.classList.add('hidden');
+      headerSyncBtn?.classList.add('hidden');
+      if (typeof stopExplorerAutoScroll === 'function') stopExplorerAutoScroll(false);
+      switchAmalTab(activeAmalTab);
+    } else {
+      amalNav?.classList.add('hidden');
+      quranNav?.classList.remove('hidden');
+      document.querySelectorAll('.amal-view').forEach((v) => v.classList.add('hidden'));
+      hideMeaningsBtn?.classList.remove('hidden');
+      quranMetrics?.classList.remove('hidden');
+      headerSyncBtn?.classList.remove('hidden');
+      const activeQuranTab = document.querySelector('#sidebar-nav-quran .nav-tab.active');
+      if (activeQuranTab) activeQuranTab.click();
+    }
+  }
+
+  const amalModule = createAmalModule({
+    isTauri,
+    invokeBackend,
+    soundFX,
+    showToast,
+    toBengaliNum,
+    formatBengaliDate,
+    onSwitchToAmalWorkspace: () => switchWorkspace('amal'),
+  });
+
+  document.querySelectorAll('.workspace-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      soundFX.tap();
+      switchWorkspace(btn.dataset.workspace || 'quran');
+    });
+  });
+
+  document.querySelectorAll('.amal-nav-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      soundFX.tap();
+      switchAmalTab(btn.dataset.amalTab || 'amal-dashboard');
+    });
+  });
+
+  amalModule.init();
 }
 
 // Kickstart on DOM ready

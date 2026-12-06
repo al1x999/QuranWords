@@ -28,9 +28,19 @@
         </div>
       </div>
 
+      <!-- Modular Workspace Switcher -->
+      <div class="workspace-switcher" id="workspace-switcher" role="tablist" aria-label="Workspace Switcher">
+        <button class="workspace-btn active font-bengali" data-workspace="quran">
+          <span>কুরআনিক ওয়ার্ড</span>
+        </button>
+        <button class="workspace-btn font-bengali" data-workspace="amal">
+          <span>আমল ও রিমাইন্ডার</span>
+        </button>
+      </div>
+
       <!-- Primary Workspace Navigation -->
       <div class="sidebar-section-label">ওয়ার্কস্পেস</div>
-      <nav class="sidebar-nav" aria-label="Main Navigation">
+      <nav id="sidebar-nav-quran" class="sidebar-nav" aria-label="Quranic Words Navigation">
         <button class="nav-tab active" data-tab="dashboard">
           <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <rect width="7" height="9" x="3" y="3" rx="1"/>
@@ -46,7 +56,7 @@
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
           </svg>
-          <span class="font-bengali nav-label">শব্দকোষ</span>
+          <span class="font-bengali nav-label">কুরআনিক ওয়ার্ড</span>
           <span id="nav-words-badge" class="nav-badge tabular-nums">১৫৪৪</span>
         </button>
 
@@ -64,6 +74,32 @@
             <circle cx="12" cy="12" r="3"/>
           </svg>
           <span class="font-bengali nav-label">সেটিংস</span>
+        </button>
+      </nav>
+
+      <!-- Amal & Reminders Dedicated Navigation -->
+      <nav id="sidebar-nav-amal" class="sidebar-nav hidden" aria-label="Amal and Reminders Navigation">
+        <button class="amal-nav-tab active" data-amal-tab="amal-dashboard">
+          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="font-bengali nav-label">আমল ড্যাশবোর্ড</span>
+        </button>
+
+        <button class="amal-nav-tab" data-amal-tab="amal-reminders">
+          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+          <span class="font-bengali nav-label">রিমাইন্ডার সেটআপ</span>
+        </button>
+
+        <button class="amal-nav-tab" data-amal-tab="amal-history">
+          <svg class="w-4 h-4 nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+            <line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+          </svg>
+          <span class="font-bengali nav-label">আমল হিস্ট্রি</span>
         </button>
       </nav>
 
@@ -112,22 +148,24 @@
 
         <!-- Live Telemetry & Sound Control -->
         <div class="flex items-center gap-2.5 shrink-0">
-          <div class="metric-pill">
-            <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-            </svg>
-            <span class="text-[#9CA3AF] font-bengali hidden md:inline">স্ট্রিক:</span>
-            <span id="header-streak-count" class="font-semibold text-[#F3F4F6] tabular-nums">1 দিন</span>
-          </div>
+          <div id="topbar-quran-metrics" class="flex items-center gap-2.5">
+            <div class="metric-pill">
+              <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+              </svg>
+              <span class="text-[#9CA3AF] font-bengali hidden md:inline">স্ট্রিক:</span>
+              <span id="header-streak-count" class="font-semibold text-[#F3F4F6] tabular-nums">1 দিন</span>
+            </div>
 
-          <div class="metric-pill">
-            <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <circle cx="12" cy="12" r="6"/>
-              <circle cx="12" cy="12" r="2"/>
-            </svg>
-            <span class="text-[#9CA3AF] font-bengali hidden md:inline">আজকের অগ্রগতি:</span>
-            <span id="header-today-stat" class="font-semibold text-[#818CF8] tabular-nums">0 / 10</span>
+            <div class="metric-pill">
+              <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+              <span class="text-[#9CA3AF] font-bengali hidden md:inline">আজকের অগ্রগতি:</span>
+              <span id="header-today-stat" class="font-semibold text-[#818CF8] tabular-nums">0 / 10</span>
+            </div>
           </div>
 
           <!-- Auto-Scroll Control (Only visible in শব্দকোষ / Explorer tab) -->
@@ -434,8 +472,8 @@
                     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
                   </svg>
                 </div>
-                <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">কুরআনিক শব্দকোষ</h3>
-                <p class="text-xs text-[#9CA3AF] font-bengali mt-1.5 leading-relaxed">সব শব্দ ব্রাউজ করুন, ক্যাটাগরি ভিত্তিক ফিল্টার করুন এবং এক ক্লিকে স্ট্যাটাস পরিবর্তন করুন।</p>
+                <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">কুরআনিক ওয়ার্ড</h3>
+                <p class="text-xs text-[#9CA3AF] font-bengali mt-1.5 leading-relaxed">সব ওয়ার্ড ব্রাউজ করুন, প্রকার ও তারিখ অনুযায়ী ফিল্টার করুন এবং এক ক্লিকে স্ট্যাটাস পরিবর্তন করুন।</p>
               </div>
               <button class="btn-quick-nav btn-secondary mt-5 w-full justify-center font-bengali" data-nav="explorer">
                 <span>সব শব্দ দেখুন</span>
@@ -792,7 +830,7 @@
                 নতুন কুইজ শুরু করুন
               </button>
               <button class="btn-quick-nav btn-secondary font-bengali" data-nav="explorer">
-                শব্দকোষে ফিরে যান
+                কুরআনিক ওয়ার্ডে ফিরে যান
               </button>
             </div>
           </div>
@@ -902,7 +940,286 @@
             </div>
           </div>
         </section>
+        <!-- ========================================================= -->
+        <!-- AMAL & REMINDERS WORKSPACE VIEWS                          -->
+        <!-- ========================================================= -->
+
+        <!-- A1. AMAL DASHBOARD VIEW -->
+        <section id="view-amal-dashboard" class="amal-view hidden space-y-6">
+          <!-- Hero Banner -->
+          <div class="surface-card hero-card p-6 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="badge-accent font-bengali">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                    <span>আমল ও জিকির স্টুডিও</span>
+                  </span>
+                  <span id="amal-dashboard-date" class="text-xs text-[#9CA3AF] font-sans"></span>
+                </div>
+                <h2 class="text-2xl font-bold text-[#F3F4F6] font-bengali">প্রতিদিনের আমল, তাসবিহ ও স্মার্ট রিমাইন্ডার</h2>
+                <p class="text-xs text-[#9CA3AF] font-bengali">আল্লাহর স্মরণে হৃদয়কে প্রশান্ত রাখুন — ট্যাপ তাসবিহ ও কাস্টম রিমাইন্ডারের মাধ্যমে নিয়মিত আমল ট্র্যাক করুন।</p>
+              </div>
+              <button id="btn-open-new-amal" class="btn-primary shrink-0 font-bengali">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14"/><path d="M5 12h14"/>
+                </svg>
+                <span>নতুন আমল যোগ করুন</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Amal Summary KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">আজকের মোট আমল</span>
+                <span class="kpi-icon kpi-indigo">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3">
+                <div id="amal-stat-today-total" class="text-2xl font-bold text-[#F3F4F6] font-sans tabular-nums">০</div>
+                <p class="text-[11px] text-[#A5B4FC] font-bengali mt-1">সর্বমোট জিকির ও আমল</p>
+              </div>
+            </div>
+
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">সক্রিয় রিমাইন্ডার</span>
+                <span class="kpi-icon kpi-emerald">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3">
+                <div id="amal-stat-active-reminders" class="text-2xl font-bold text-[#F3F4F6] font-sans tabular-nums">০</div>
+                <p class="text-[11px] text-emerald-400 font-bengali mt-1">স্বয়ংক্রিয়ভাবে চলছে</p>
+              </div>
+            </div>
+
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">আজ সম্পন্ন রিমাইন্ডার</span>
+                <span class="kpi-icon kpi-amber">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="m9 11 3 3L22 4"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3">
+                <div id="amal-stat-completed-reminders" class="text-2xl font-bold text-[#F3F4F6] font-sans tabular-nums">০</div>
+                <p class="text-[11px] text-amber-400 font-bengali mt-1">আজকে ট্রিগার হয়েছে</p>
+              </div>
+            </div>
+
+            <div class="surface-card stat-card p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-[#9CA3AF] font-bengali">পরবর্তী রিমাইন্ডার</span>
+                <span class="kpi-icon kpi-indigo">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-3">
+                <div id="amal-stat-next-countdown" class="text-2xl font-bold text-[#C4B5FD] font-mono tabular-nums">নেই</div>
+                <p class="text-[11px] text-[#9CA3AF] font-bengali mt-1">লাইভ কাউন্টডাউন</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Amal Tasbih Cards Grid -->
+          <div id="amal-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Dynamically populated by src/amal.js -->
+          </div>
+
+          <!-- Date-wise Amal History Summary Grid -->
+          <div class="surface-card p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="kpi-icon kpi-indigo">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                    <line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+                  </svg>
+                </span>
+                <h3 class="text-base font-semibold text-[#F3F4F6] font-bengali">তারিখ অনুযায়ী আমল হিস্ট্রি</h3>
+              </div>
+            </div>
+            <div id="amal-dashboard-history-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Populated by src/amal.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- A2. AMAL REMINDERS SETUP VIEW -->
+        <section id="view-amal-reminders" class="amal-view hidden space-y-6">
+          <div class="surface-card p-6 space-y-5">
+            <div class="flex items-center gap-3 border-b border-white/[0.08] pb-4">
+              <span class="kpi-icon kpi-indigo w-10 h-10">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                </svg>
+              </span>
+              <div>
+                <h2 class="text-lg font-bold text-[#F3F4F6] font-bengali">নতুন স্মার্ট রিমাইন্ডার তৈরি করুন</h2>
+                <p class="text-xs text-[#9CA3AF] font-bengali">নির্দিষ্ট সময় পরপর ডেস্কটপ নোটিফিকেশন ও অডিও সতর্কবার্তা পেতে রিমাইন্ডার সেট করুন।</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-[#9CA3AF] font-bengali">আমল নির্বাচন করুন</label>
+                <select id="reminder-amal-select" class="select-control w-full font-bengali py-2.5"></select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-[#9CA3AF] font-bengali">রিমাইন্ডার শিরোনাম</label>
+                <input type="text" id="reminder-title-input" placeholder="যেমন: দরুদ শরীফ পড়ুন" class="input-compact w-full py-2.5 font-bengali" />
+              </div>
+
+              <div class="space-y-1.5 md:col-span-2">
+                <label class="text-xs font-semibold text-[#9CA3AF] font-bengali">রিমাইন্ডার বার্তা (নোটিফিকেশনে দেখাবে)</label>
+                <input type="text" id="reminder-message-input" placeholder="যেমন: আল্লাহকে ভয় করো, সময় নষ্ট করো না" class="input-compact w-full py-2.5 font-bengali" />
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-xs font-semibold text-[#9CA3AF] font-bengali">সময় ব্যবধান (মিনিট)</label>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button class="reminder-interval-btn autoscroll-preset px-3 py-1.5 font-bengali" data-mins="1">১ মি.</button>
+                  <button class="reminder-interval-btn autoscroll-preset px-3 py-1.5 font-bengali" data-mins="10">১০ মি.</button>
+                  <button class="reminder-interval-btn autoscroll-preset active px-3 py-1.5 font-bengali" data-mins="30">৩০ মি.</button>
+                  <button class="reminder-interval-btn autoscroll-preset px-3 py-1.5 font-bengali" data-mins="60">১ ঘণ্টা</button>
+                  <input type="number" id="reminder-interval-input" min="1" max="1440" value="30" class="input-compact w-20 text-center tabular-nums" />
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-xs font-semibold text-[#9CA3AF] font-bengali">রিমাইন্ডার সাউন্ড</label>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button id="btn-pick-new-reminder-sound" class="btn-secondary font-bengali">কাস্টম সাউন্ড নির্বাচন করুন</button>
+                  <button id="btn-test-new-reminder-sound" class="btn-ghost font-bengali">Test Sound</button>
+                  <button id="btn-reset-new-reminder-sound" class="btn-ghost text-[11px] font-bengali">ডেমো সাউন্ড</button>
+                </div>
+                <div id="new-reminder-sound-label" class="text-[11px] text-[#A5B4FC] font-bengali">বিল্ট-ইন ডেমো সাউন্ড</div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button id="btn-add-reminder" class="btn-primary font-bengali">
+                <span>রিমাইন্ডার যোগ করুন</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold text-[#F3F4F6] font-bengali px-1">আপনার রিমাইন্ডার তালিকা</h3>
+            <div id="amal-reminders-list" class="space-y-3">
+              <!-- Populated by src/amal.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- A3. AMAL HISTORY VIEW -->
+        <section id="view-amal-history" class="amal-view hidden space-y-5">
+          <div class="surface-card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+              <div>
+                <h2 class="text-lg font-bold text-[#F3F4F6] font-bengali">তারিখ অনুযায়ী সম্পূর্ণ আমল হিস্ট্রি</h2>
+                <p class="text-xs text-[#9CA3AF] font-bengali">প্রতিদিনের সব জিকির ও আমলের বিস্তারিত হিসাব এখানে সংরক্ষিত থাকে।</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-[#9CA3AF] font-bengali">তারিখ:</span>
+                <select id="amal-history-date-select" class="select-control font-bengali">
+                  <option value="all">সব দিনের তালিকা</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="amal-history-full-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Populated by src/amal.js -->
+            </div>
+          </div>
+        </section>
       </main>
+    </div>
+
+    <!-- Custom Amal Creator Modal -->
+    <div id="amal-create-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="surface-card p-6 w-full max-w-md space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[#F3F4F6] font-bengali">নতুন কাস্টম আমল যোগ করুন</h3>
+          <button id="btn-close-new-amal" class="icon-btn-xs">✕</button>
+        </div>
+        <div class="space-y-3.5">
+          <div class="space-y-1">
+            <label class="text-xs text-[#9CA3AF] font-bengali">আমলের নাম (বাংলা)</label>
+            <input type="text" id="new-amal-title" placeholder="যেমন: লা ইলাহা ইল্লাল্লাহ" class="input-compact w-full py-2.5 font-bengali" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[#9CA3AF] font-bengali">আরবি পাঠ (ঐচ্ছিক)</label>
+            <input type="text" id="new-amal-arabic" placeholder="لَا إِلَهَ إِلَّا اللَّهُ" class="input-compact w-full py-2.5 arabic-font text-right" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs text-[#9CA3AF] font-bengali">দৈনিক লক্ষ্যমাত্রা (ঐচ্ছিক)</label>
+            <input type="number" id="new-amal-target" min="0" placeholder="১০০" class="input-compact w-full py-2.5 tabular-nums" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-xs text-[#9CA3AF] font-bengali">আইকন রঙ</label>
+            <div class="flex items-center gap-2">
+              <button class="amal-color-opt active w-7 h-7 rounded-full bg-indigo-500" data-color="indigo"></button>
+              <button class="amal-color-opt w-7 h-7 rounded-full bg-emerald-500" data-color="emerald"></button>
+              <button class="amal-color-opt w-7 h-7 rounded-full bg-violet-500" data-color="violet"></button>
+              <button class="amal-color-opt w-7 h-7 rounded-full bg-amber-500" data-color="amber"></button>
+              <button class="amal-color-opt w-7 h-7 rounded-full bg-rose-500" data-color="rose"></button>
+              <button class="amal-color-opt w-7 h-7 rounded-full bg-cyan-500" data-color="cyan"></button>
+            </div>
+          </div>
+        </div>
+        <button id="btn-save-new-amal" class="btn-primary w-full justify-center font-bengali">আমল সংরক্ষণ করুন</button>
+      </div>
+    </div>
+
+    <!-- Quick Tasbih Counter Modal (Triggered by Reminders or Quick Open) -->
+    <div id="amal-quick-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="surface-card p-6 w-full max-w-md space-y-5 text-center">
+        <div class="flex items-start justify-between gap-2 text-left">
+          <div>
+            <div id="quick-modal-reminder-title" class="text-base font-bold text-[#F3F4F6] font-bengali">দরুদ শরীফ পড়ুন</div>
+            <p id="quick-modal-reminder-msg" class="text-xs text-[#9CA3AF] font-bengali mt-0.5">আল্লাহকে ভয় করো, সময় নষ্ট করো না</p>
+          </div>
+          <button id="btn-close-quick-modal" class="icon-btn-xs shrink-0">✕</button>
+        </div>
+
+        <div class="surface-inset p-4 space-y-1.5">
+          <div id="quick-modal-amal-title" class="text-sm font-semibold text-[#A5B4FC] font-bengali">দরুদ শরীফ</div>
+          <div id="quick-modal-amal-arabic" class="arabic-font text-2xl text-[#F3F4F6]"></div>
+          <div class="flex items-center justify-center gap-6 pt-2 text-xs font-bengali text-[#9CA3AF]">
+            <span>আজকে: <strong id="quick-modal-today-count" class="text-[#F3F4F6] font-sans text-base tabular-nums">০</strong></span>
+            <span>সর্বমোট: <strong id="quick-modal-total-count" class="text-[#C4B5FD] font-sans text-base tabular-nums">০</strong></span>
+          </div>
+        </div>
+
+        <button id="quick-tasbih-tap-btn" class="tasbih-tap-btn tasbih-tap-lg mx-auto">
+          <span class="text-2xl font-extrabold">+১</span>
+          <span class="text-[11px] font-bengali opacity-85">ট্যাপ / Space</span>
+        </button>
+
+        <div class="flex items-center gap-2 pt-2">
+          <input type="number" id="quick-tasbih-manual-input" min="1" max="100000" placeholder="অফলাইনে পড়া সংখ্যা লিখুন (যেমন ৫০)" class="input-compact flex-1 py-2.5 text-center tabular-nums font-bengali" />
+          <button id="btn-quick-tasbih-add" class="btn-primary font-bengali">যোগ করুন</button>
+        </div>
+      </div>
     </div>
 
     <!-- Global Toast Notification -->
